@@ -1,0 +1,125 @@
+# Plan · Vaibmi
+
+**Cómo se mantiene este archivo:** cada tarea pendiente es un check `- [ ]`. Al completarse se marca `- [x]` con la fecha, y las decisiones importantes se anotan en esa línea. Este archivo es la fuente de verdad del progreso y se actualiza en el mismo cambio que completa la tarea.
+
+Arranque: 2026-12-09. Especificación inicial del 2026-11-18 (`docs/especificacion.md`). Instrucciones para agentes en `AGENTS.md`.
+
+---
+
+## El riesgo real de este producto
+
+Antes de las fases, lo que hay que tener presente en cada decisión:
+
+1. **Lo que más tarda no depende de nosotros.** Sin la auditoría de YouTube, ningún vídeo subido por la app será público jamás, y eso no se recurre. Por eso se pide el día 1, antes de que exista código que la necesite.
+2. **Casi todo lo importante es irreversible.** Una publicación en LinkedIn, un vídeo subido a un canal sin auditar, un fichero purgado. La idempotencia y «primero el estado, después el exterior» no son pulido: son la diferencia entre un fallo que se reintenta y uno que se ve en tu perfil.
+3. **El circuito completo vale más que una parte brillante.** Por eso los efectos (Fase 7) van después de que el vídeo ya suba solo: lo enriquecen, no lo desbloquean.
+
+---
+
+## Fase 0 · Base
+
+Al terminar: la app arranca con `docker compose up`, `/admin` pide sesión y la suite corre en verde.
+
+- [x] Harness del proyecto — 2026-12-09. `AGENTS.md`, `docs/` (especificación en Markdown con los criterios numerados, arquitectura, calidad, testing, datos, acceso, stack, operaciones, vídeo, canales, patrones) y `.claude/` (hook de limpieza tras builds y skills `run-app` y `run-tests`). **Sin carpeta `specs/`**: los criterios viven en `docs/especificacion.md` y el progreso aquí, para no tener dos sitios que se contradigan ni un `specs/` que se confunda con el `spec/` de RSpec.
+- [ ] **Pedir la auditoría de la API de YouTube.** Apuntar la fecha en `docs/canales.md`
+- [ ] **Pedir el acceso a Member Post Analytics de LinkedIn.** Apuntar la fecha en `docs/canales.md`
+- [x] `rails new` dentro de Docker — 2026-12-10. Ruby 4.0.10, Rails 8.1.4.1, PostgreSQL 17, Tailwind 4.3, importmap, sin minitest. Página de bienvenida en http://localhost:3000. `rails new` con `--skip` para no pisar los archivos del harness.
+- [x] `Dockerfile.dev` y `compose.yaml` con `db`, `web`, `css` y `jobs` — 2026-12-10. El `Dockerfile` que genera Rails es el de producción (Kamal); el de desarrollo es `Dockerfile.dev`. Imagen de 905 MB **sin ffmpeg ni Chromium**: entran cuando una fase los use (Chromium con el primer spec de sistema con JavaScript, ffmpeg con `VideoRenderer`). Los tres builds anteriores, con ambos dentro, tumbaron la máquina virtual de Docker por falta de memoria en el equipo (ver «Memoria» en `docs/operations.md`). Solid Queue también en desarrollo, con su propia base (`vaibmi_development_queue`).
+- [x] `bin/tailwindcss-poll` para el contenedor `css` (el watch no funciona en el bind mount de Windows) — 2026-12-10
+- [ ] RSpec, FactoryBot, shoulda-matchers, Capybara + Cuprite, WebMock y VCR, con un spec de sistema de humo en verde
+- [ ] `config.time_zone = "Europe/Madrid"` e idioma `es` con `rails-i18n`
+- [ ] Devise sin `registerable` y `Admin::BaseController` con `authenticate_user!` — F0-C1 (`spec/system/admin_access_spec.rb`) y F0-C2
+- [ ] Semillas con la cuenta del autor, solo en desarrollo
+- [ ] CI en GitHub Actions: RuboCop, Brakeman y RSpec
+- [x] `.env.example` con las variables de `docs/stack.md` — 2026-12-10
+- [ ] `docs/operations.md` revisado con lo que de verdad pasó al montar la base
+
+## Fase 1 · F1 · Entradas y blog
+
+Al terminar: ya se puede escribir y publicar a mano.
+
+- [ ] Resolver las preguntas abiertas de F1 (404 de borradores, slug congelado)
+- [ ] `Post` con estados `draft` / `scheduled` / `published` y sus transiciones (State ligero; registrar en `docs/patterns.md`)
+- [ ] CRUD de posts en `/admin` con previsualización Markdown y resaltado de código — F1-C1
+- [ ] Publicar a mano desde el panel
+- [ ] `/blog` y `/blog/:slug` con el vídeo de YouTube incrustado si lo tiene — F1-C2
+- [ ] Lo no publicado no aparece ni se abre por URL — F1-C3
+
+## Fase 2 · F2 · Programación y calendario
+
+Al terminar: se publica a una hora y se ve en el mes.
+
+- [ ] Programar un borrador con fecha y hora futuras; calendario mensual con `simple_calendar` — F2-C1
+- [ ] Reprogramar — F2-C2
+- [ ] `PublishDuePostsJob` cada minuto en `config/recurring.yml`, idempotente — F2-C3
+- [ ] Post con vídeo sin `youtube_id`: sigue programado y el calendario avisa — F2-C4
+
+## Fase 3 · F3 · Grabación
+
+Al terminar: se graban clips desde el admin.
+
+- [ ] `Video` (uno por post) y `Clip` con `position` y `kind`
+- [ ] `recorder_controller`: `getDisplayMedia` + `MediaRecorder` — F3-C1
+- [ ] Direct upload del clip al parar, al final de la lista — F3-C2
+- [ ] Reordenar clips — F3-C3
+
+## Fase 4 · F4a · Montaje y render
+
+Al terminar: se recortan, dividen, unen e insertan clips, y sale un MP4.
+
+- [ ] `TimeRange` (Value Object; registrar en `docs/patterns.md`)
+- [ ] Recortar sin tocar el fichero — F4a-C1
+- [ ] Dividir compartiendo el blob — F4a-C2
+- [ ] Insertar vídeos e imágenes (5 s por defecto) — F4a-C3
+- [ ] `VideoRenderer` (Adapter) y `RenderVideoJob` — F4a-C4
+- [ ] Fallo de ffmpeg: `failed` con el mensaje y reintento — F4a-C5
+
+## Fase 5 · F0 conexiones + F5 · YouTube y purga
+
+Al terminar: el vídeo sube solo y el disco queda limpio.
+
+- [ ] `Connection` con tokens cifrados y caducidad visible — F0-C3
+- [ ] Aviso de conexión caducada o a menos de 7 días; no se publica en ese canal — F0-C4
+- [ ] `Youtube::Client` (Adapter) con VCR contra el canal de pruebas
+- [ ] `UploadVideoJob`: privado, con título, descripción y UTM — F5-C1
+- [ ] Subida reanudable y reintentos con espera creciente — F5-C2
+- [ ] Comprobación de procesado y `PurgeVideoFilesJob` — F5-C3
+- [ ] Limpieza diaria de huérfanos de más de 24 h — F5-C4
+- [ ] El vídeo pasa a público al publicar el post — F5-C5
+
+## Fase 6 · F6 · LinkedIn
+
+Al terminar: cada publicación se difunde sola.
+
+- [ ] Decidir cómo se evita el duplicado cuando la respuesta de LinkedIn se pierde (ver `docs/canales.md`)
+- [ ] `Distribution` y `Channels::*` (Strategy; registrar en `docs/patterns.md`)
+- [ ] `Linkedin::Client` con Faraday contra `/rest/posts`
+- [ ] Publicación con introducción y enlace con UTM — F6-C1
+- [ ] Contenido de tipo artículo, con tarjeta — F6-C2
+- [ ] Error con motivo y reintento sin duplicar — F6-C3
+
+## Fase 7 · F4b · Efectos
+
+Al terminar: textos, zoom y desenfoque en el render.
+
+- [ ] `Effect` con STI: `TextEffect`, `ZoomEffect`, `BlurEffect` (registrar en `docs/patterns.md`)
+- [ ] Texto — F4b-C1
+- [ ] Desenfoque, comprobado en el fichero — F4b-C2
+- [ ] Zoom — F4b-C3
+- [ ] Previsualización CSS aproximada — F4b-C4
+
+## Fase 8 · F7 · Impacto
+
+Al terminar: se ve qué canal trae impacto a cada entrada.
+
+- [ ] Definir la fórmula de «impacto» del panel global
+- [ ] Ahoy sin cookies y visitas por origen — F7-C1
+- [ ] `MetricSnapshot` y `SyncMetricsJob` diario; métricas de YouTube — F7-C2
+- [ ] LinkedIn: clics desde el primer día; impresiones y reacciones si llega el acceso — F7-C3
+- [ ] Panel por post y panel global — F7-C4
+
+## Despliegue
+
+- [ ] Kamal 2 a un VPS, con volumen persistente para Active Storage y `vaibmi.com`
+- [ ] Pantalla de consentimiento de Google en producción (si no, el token de refresco caduca a los 7 días)
+- [ ] `docs/operations.md` con el despliegue, cuando exista

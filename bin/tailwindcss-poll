@@ -1,0 +1,48 @@
+#!/bin/sh
+# Recompila Tailwind por polling en lugar de por eventos del sistema de ficheros.
+#
+# Por qué polling: el `--watch` de Tailwind 4 depende de eventos nativos
+# (inotify). En Docker Desktop sobre Windows, con el proyecto en un bind mount,
+# esos eventos no llegan al contenedor: el watcher se queda ciego, y en modo
+# detached además se sale solo.
+#
+# Por qué el binario y no `bin/rails tailwindcss:build`: la tarea de Rake
+# arranca Rails entero para invocar un binario que no lo necesita (unos 10 s
+# frente a 1 s por compilación).
+set -eu
+
+INTERVAL="${TAILWIND_POLL_INTERVAL:-2}"
+ENTRADA="app/assets/tailwind/application.css"
+SALIDA="app/assets/builds/tailwind.css"
+
+# Se resuelve una vez al arrancar: la ruta lleva la versión de la gema.
+TAILWIND="$(bundle exec ruby -rtailwindcss/ruby -e 'print Tailwindcss::Ruby.executable' 2>/dev/null || true)"
+
+compila() {
+  if [ -n "$TAILWIND" ]; then
+    "$TAILWIND" -i "$ENTRADA" -o "$SALIDA" --minify
+  else
+    # Si algún día cambia cómo se localiza el binario, se sigue compilando por
+    # la vía lenta en vez de dejar de compilar en silencio.
+    bin/rails tailwindcss:build
+  fi
+}
+
+huella() {
+  find app -type f \
+    \( -name '*.erb' -o -name '*.html' -o -name '*.rb' -o -name '*.js' -o -name '*.css' \) \
+    ! -path "$SALIDA" -exec stat -c '%Y %n' {} + 2>/dev/null | sort | cksum
+}
+
+mkdir -p "$(dirname "$SALIDA")"
+compila
+anterior="$(huella)"
+
+while true; do
+  sleep "$INTERVAL"
+  actual="$(huella)"
+  if [ "$actual" != "$anterior" ]; then
+    anterior="$actual"
+    compila || echo "tailwindcss-poll: la compilación ha fallado; se reintenta en el próximo cambio" >&2
+  fi
+done

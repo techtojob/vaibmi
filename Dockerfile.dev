@@ -1,0 +1,34 @@
+# Imagen de desarrollo y tests. La de producción es `Dockerfile`, que genera
+# Rails y usa Kamal.
+#
+# Una sola imagen para web, jobs y css: comparten capas, así que el navegador
+# no se paga tres veces en disco.
+FROM ruby:4.0-slim
+
+# - build-essential, libpq-dev, libyaml-dev: gemas nativas (pg, psych).
+# Lo demás entra cuando lo pida una fase: Chromium con el primer spec de
+# sistema que necesite JavaScript, ffmpeg con VideoRenderer (Fase 4), libvips
+# con las primeras variantes de imagen.
+RUN apt-get update -qq && apt-get install -y --no-install-recommends \
+      build-essential \
+      git \
+      pkg-config \
+      libpq-dev \
+      postgresql-client \
+      libyaml-dev \
+      tzdata \
+    && rm -rf /var/lib/apt/lists/* \
+    && git config --system init.defaultBranch main \
+    && git config --system --add safe.directory /app
+
+ENV LANG=C.UTF-8
+
+WORKDIR /app
+
+# Rails como gema del sistema, para poder generar la app la primera vez. Las
+# gemas de la app no se hornean: viven en el volumen `bundle` de compose, que
+# se monta en /usr/local/bundle (ver docs/operations.md).
+RUN gem install rails -v "~> 8.1" --no-document
+
+EXPOSE 3000
+CMD ["bin/rails", "server", "-b", "0.0.0.0", "-p", "3000"]

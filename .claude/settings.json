@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/.claude/hooks/limpia-builds-docker.sh\"",
+            "timeout": 120,
+            "statusMessage": "Limpiando lo que dejó el build…"
+          }
+        ]
+      }
+    ]
+  }
+}
