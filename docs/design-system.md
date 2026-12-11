@@ -37,7 +37,7 @@ Eso genera `bg-wine`, `text-mist`, `bg-plum`, etc. Se pisan los colores por defe
 - **Contraste.** El vino y el ciruela **no se usan como texto sobre `black`**: el contraste es de ~1,7:1 y no se lee. Sobre `black` y sobre `plum`, el texto es `white` (o `mist` para secundario). `wine` sirve como **relleno** con texto `white` encima (~11:1).
 - **Sobre claro**, texto `black`; `wine` como texto solo en enlaces y detalles, nunca en párrafos largos.
 - **`wine` es el acento y escasea**: un botón principal por pantalla. Si todo es vino, nada lo es.
-- **Superficies:** el fondo del panel de `/admin` es `black`; las tarjetas, `plum` o `mist` según el tema de la pantalla. El blog público, a decidir (ver abajo).
+- **Superficies:** el fondo tanto del panel de `/admin` como de la parte pública (portada y blog) es `black` (tema oscuro por defecto); las tarjetas, `plum` o `mist` según la pantalla.
 - Esquinas muy redondeadas (formas de píldora en la referencia: `rounded-full` en botones y etiquetas, `rounded-3xl` en tarjetas). Las esquinas redondeadas se mantienen.
 - **Diseño plano: sin sombras, sin degradados y sin bordes** (nada de `shadow-*`, `border-*`, `ring-*`, `outline-*` ni `bg-gradient-*`). Los elementos se separan con bloques de color y con espacio, no con líneas: una tarjeta `plum` sobre fondo `black`, un panel `mist` sobre `white`.
 
@@ -47,7 +47,6 @@ La referencia usa un sans geométrico muy compacto en titulares, tamaño grande 
 
 ## Por decidir
 
-- **Tema del blog público:** ¿oscuro como la referencia o claro (`white` y `mist`) para leer código y texto largo? El Markdown con bloques de código se lee bien en oscuro, pero la lectura larga suele pedir claro.
 - **Magenta del punto del titular:** la referencia lleva un punto magenta (~`#B0006E`) que no está en la paleta de cinco colores. Si se quiere, se añade como sexto token; si no, el punto va en `wine`.
 - **Colores de estado** (error, aviso, éxito) para los estados del vídeo y las conexiones caducadas: la paleta no los trae. Hasta que se decidan, no se inventan.
 - **Fuentes concretas.**

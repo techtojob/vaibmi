@@ -138,6 +138,7 @@ Preguntas abiertas: ¿hace falta `recoverable` (recuperar la contraseña por cor
 - **C1.** Dado un borrador, cuando lo previsualizo, entonces veo el Markdown renderizado con resaltado de código.
 - **C2.** Dado un post publicado, cuando un visitante abre `/blog/:slug`, entonces lo ve con su vídeo de YouTube incrustado si lo tiene.
 - **C3.** Los borradores y los programados no aparecen en el listado público ni se pueden abrir por URL.
+- **C4.** Cuando un visitante abre la página de inicio (`/`), entonces ve la portada pública de Vaibmi.
 
 Preguntas abiertas: un borrador por URL, ¿404 o redirección? Se propone 404, para no confirmar que existe. ¿El slug se congela al publicar? Se propone que sí: cambiarlo rompería enlaces ya difundidos.
 
