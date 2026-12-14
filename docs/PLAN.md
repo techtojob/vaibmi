@@ -26,7 +26,7 @@ Al terminar: la app arranca con `docker compose up`, `/admin` pide sesión y la 
 - [x] `rails new` dentro de Docker — 2026-12-10. Ruby 4.0.10, Rails 8.1.4.1, PostgreSQL 17, Tailwind 4.3, importmap, sin minitest. Página de bienvenida en http://localhost:3000. `rails new` con `--skip` para no pisar los archivos del harness.
 - [x] `Dockerfile.dev` y `compose.yaml` con `db`, `web`, `css` y `jobs` — 2026-12-10. El `Dockerfile` que genera Rails es el de producción (Kamal); el de desarrollo es `Dockerfile.dev`. Imagen de 905 MB **sin ffmpeg ni Chromium**: entran cuando una fase los use (Chromium con el primer spec de sistema con JavaScript, ffmpeg con `VideoRenderer`). Los tres builds anteriores, con ambos dentro, tumbaron la máquina virtual de Docker por falta de memoria en el equipo (ver «Memoria» en `docs/operations.md`). Solid Queue también en desarrollo, con su propia base (`vaibmi_development_queue`).
 - [x] `bin/tailwindcss-poll` para el contenedor `css` (el watch no funciona en el bind mount de Windows) — 2026-12-10
-- [ ] RSpec, FactoryBot, shoulda-matchers, Capybara + Cuprite, WebMock y VCR, con un spec de sistema de humo en verde
+- [x] RSpec, FactoryBot, shoulda-matchers, Capybara + Cuprite, WebMock y VCR, con un spec de sistema de humo en verde — 2026-12-11. `spec/support/` configurado (`:rack_test` por defecto y `:cuprite` listo para cuando entre Chromium), `root "home#show"` como base backend de portada y `spec/system/home_spec.rb` (`F1-C4`) en verde.
 - [ ] `config.time_zone = "Europe/Madrid"` e idioma `es` con `rails-i18n`
 - [ ] Devise sin `registerable` y `Admin::BaseController` con `authenticate_user!` — F0-C1 (`spec/system/admin_access_spec.rb`) y F0-C2
 - [ ] Semillas con la cuenta del autor, solo en desarrollo

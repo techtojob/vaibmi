@@ -1,0 +1,20 @@
+require "capybara/cuprite"
+
+Capybara.register_driver(:cuprite) do |app|
+  Capybara::Cuprite::Driver.new(
+    app,
+    headless: true,
+    window_size: [ 1400, 1400 ],
+    browser_options: { "no-sandbox": nil }
+  )
+end
+
+RSpec.configure do |config|
+  config.before(:each, type: :system) do
+    driven_by :rack_test
+  end
+
+  config.before(:each, type: :system, js: true) do
+    driven_by :cuprite
+  end
+end
