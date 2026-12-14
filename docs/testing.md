@@ -40,6 +40,8 @@ docker compose run --rm web bundle exec rspec
 docker compose run --rm web bundle exec rspec spec/system/admin_access_spec.rb
 ```
 
+Orden aleatorio. Un fallo que depende del orden se reproduce con la semilla que imprime la salida: `bundle exec rspec --seed 1234`.
+
 ---
 
 ## Lo externo: tres niveles

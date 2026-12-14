@@ -14,4 +14,8 @@ VCR.configure do |config|
   ].each do |key|
     config.filter_sensitive_data("<#{key}>") { ENV[key] } if ENV[key].present?
   end
+
+  config.filter_sensitive_data("<AUTHORIZATION>") do |interaction|
+    interaction.request.headers["Authorization"]&.first
+  end
 end
