@@ -28,7 +28,7 @@ Al terminar: la app arranca con `docker compose up`, `/admin` pide sesión y la 
 - [x] `bin/tailwindcss-poll` para el contenedor `css` (el watch no funciona en el bind mount de Windows) — 2026-12-10
 - [x] RSpec, FactoryBot, shoulda-matchers, Capybara + Cuprite, WebMock y VCR, con un spec de sistema de humo en verde — 2026-12-11. `spec/support/` configurado (`:rack_test` por defecto y `:cuprite` listo para cuando entre Chromium), `root "home#show"` como base backend de portada y `spec/system/home_spec.rb` (`F1-C4`) en verde.
 - [ ] `config.time_zone = "Europe/Madrid"` e idioma `es` con `rails-i18n`
-- [ ] Devise sin `registerable` y `Admin::BaseController` con `authenticate_user!` — F0-C1 (`spec/system/admin_access_spec.rb`) y F0-C2
+- [x] Devise sin `registerable` y `Admin::BaseController` con `authenticate_user!` — F0-C1 (`spec/system/admin_access_spec.rb`) y F0-C2 — 2026-12-14. Devise 5.0.4 con `database_authenticatable`, `rememberable` y `validatable`. Sin columnas de `recoverable` en la migración (pregunta abierta de F0). `/admin` con `Admin::DashboardController` mínimo y spec que vigila que todo `Admin::*` herede de `Admin::BaseController`. Vistas de Devise sin maquetar.
 - [ ] Semillas con la cuenta del autor, solo en desarrollo
 - [ ] CI en GitHub Actions: RuboCop, Brakeman y RSpec
 - [x] `.env.example` con las variables de `docs/stack.md` — 2026-12-10
