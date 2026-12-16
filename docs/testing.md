@@ -40,6 +40,8 @@ docker compose run --rm web bundle exec rspec
 docker compose run --rm web bundle exec rspec spec/system/admin_access_spec.rb
 ```
 
+Cada ejecución deja la cobertura en `coverage/index.html`. Solo vale la de la suite completa.
+
 ---
 
 ## Lo externo: tres niveles

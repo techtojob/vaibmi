@@ -46,6 +46,7 @@ Lo que trae Rails 8 por defecto más siete piezas externas: PostgreSQL, Devise, 
 - rspec-rails, factory_bot_rails, shoulda-matchers
 - Capybara + Cuprite (Chromium entra en la imagen con el primer spec de sistema que necesite JavaScript; hasta entonces, `rack_test`)
 - WebMock y VCR
+- SimpleCov para la cobertura, sin mínimo obligatorio
 
 ## Calidad
 
