@@ -8,7 +8,7 @@ Es la fuente de verdad del comportamiento: los criterios de aceptación de cada 
 
 ## Visión y alcance
 
-Un devlog personal con estudio integrado: escribes la entrada, grabas la pantalla, recortas el vídeo, lo subes a YouTube, lo difundes en LinkedIn y ves qué canal te trae impacto. Hay **un único autor**; el público solo lee.
+Un devlog personal con estudio integrado: escribes la entrada, grabas la pantalla, recortas el vídeo, lo subes a YouTube, lo difundes en LinkedIn y ves qué canal te trae impacto. Es **un solo blog** con acceso al panel **por invitación**; el público solo lee.
 
 ### Dentro del MVP
 
@@ -21,7 +21,7 @@ Un devlog personal con estudio integrado: escribes la entrada, grabas la pantall
 
 ### Fuera del MVP (YAGNI hasta que haga falta)
 
-- Multiusuario, comentarios, newsletter, RSS.
+- Registro público, más roles que admin e invitado, blogs separados por usuario, comentarios, newsletter, RSS.
 - Transiciones, música de fondo y webcam.
 - Otras redes (X, Bluesky, Mastodon): la arquitectura de canales las admite sin rediseñar.
 - Blog en varios idiomas.
@@ -43,7 +43,8 @@ Lo que trae Rails 8 por defecto más siete piezas externas: PostgreSQL, Devise, 
 | Grabación | `getDisplayMedia` + `MediaRecorder` (WebM) en un controlador Stimulus | APIs nativas del navegador, cero dependencias |
 | Edición y render | ffmpeg en la imagen Docker, envuelto en una clase propia | Las gemas de ffmpeg están poco mantenidas; son dos comandos |
 | Calendario | `simple_calendar` | Vista mensual en HTML, fácil de estilar con Tailwind |
-| Acceso | Devise sin el módulo `registerable` | Solo entra el autor |
+| Acceso | Devise con `recoverable` y sin `registerable` | Al panel se entra por invitación |
+| Permisos | Pundit, con el rol en `User` | Dos roles fijos: admin e invitado |
 | Cuentas conectadas | OmniAuth (Google y LinkedIn); tokens cifrados con Active Record Encryption | OAuth estándar sin reinventarlo |
 | YouTube | `google-apis-youtube_v3` | Subida reanudable y estadísticas oficiales |
 | LinkedIn | Cliente propio con Faraday contra `/rest/posts` | Son 3 o 4 endpoints; una gema no compensa |
@@ -77,10 +78,11 @@ Hay dos permisos que dependen de terceros y **se piden el día 1**: la auditorí
 
 ## Modelo de dominio
 
-Siete modelos propios y las tablas de Ahoy. El vídeo vive en el disco solo entre la grabación y la confirmación de YouTube; después solo queda su `youtube_id`.
+Ocho modelos propios y las tablas de Ahoy. El vídeo vive en el disco solo entre la grabación y la confirmación de YouTube; después solo queda su `youtube_id`.
 
 | Modelo | Responsabilidad | Campos clave |
 |---|---|---|
+| `User` | Quien entra al panel | `email`, `role` (admin / guest) |
 | `Post` | Entrada del blog | `title`, `slug`, `body` (Markdown), `intro`, `status` (draft / scheduled / published), `publish_at`, `published_at` |
 | `Video` | Vídeo de una entrada (0 o 1 por post) | `title`, `description`, `status`, `youtube_id`, `has_one_attached :rendered`, `last_error` |
 | `Clip` | Trozo del montaje: grabado, subido o imagen | `position`, `kind` (video / image), `has_one_attached :file`, `trim_start_ms`, `trim_end_ms`, `duration_ms` (imágenes) |
@@ -127,11 +129,17 @@ Este documento es la fuente de verdad del comportamiento: **si la implementació
 ### F0 · Acceso y cuentas conectadas
 
 - **C1.** Dado que no he iniciado sesión, cuando visito `/admin`, entonces me lleva al login.
-- **C2.** No hay registro: ni enlace ni ruta. La cuenta del autor se crea con las semillas o la consola. *(Derivado de «Devise sin `registerable`».)*
+- **C2.** No hay registro público: ni enlace ni ruta. La primera cuenta se crea con las semillas o la consola; las demás, por invitación (C7).
 - **C3.** Cuando conecto YouTube o LinkedIn, entonces se guardan los tokens cifrados y veo cuándo caducan.
 - **C4.** Dada una conexión caducada o a menos de 7 días de caducar, cuando abro el panel, entonces veo un aviso para reconectar. No se intenta publicar en ese canal.
+- **C5.** Dada una cuenta, cuando pido recuperar la contraseña, entonces recibo un correo con un enlace para elegir otra. El enlace caduca a las 6 horas, sirve una sola vez y deja de valer si pido otro. Al cambiarla, la anterior deja de funcionar y se cierran las demás sesiones.
+- **C6.** Cuando el acceso o la recuperación fallan, entonces el mensaje es el mismo exista o no la cuenta.
+- **C7.** Dado que soy admin, cuando invito a alguien por su correo desde el panel, entonces se crea su cuenta de invitado y recibe un enlace para elegir su contraseña. El enlace no caduca y sirve una sola vez. Hasta que la elige no puede entrar.
+- **C8.** Dado un correo que ya tiene cuenta o que no es válido, cuando lo invito, entonces veo el error y no se envía nada. Dada una invitación pendiente, cuando la reenvío, entonces le vuelve a llegar el correo.
+- **C9.** Dado que soy admin, cuando quito a un invitado, entonces pierde el acceso en el acto, aunque tenga la sesión abierta, y su invitación pendiente deja de valer. Un admin no se puede quitar desde el panel.
+- **C10.** Dado que soy invitado, entonces entro al panel y genero contenido, pero no puedo ver, invitar ni quitar invitados.
 
-Preguntas abiertas: ¿hace falta `recoverable` (recuperar la contraseña por correo)? Hasta que se decida, no entra.
+Leer el blog no necesita cuenta. Preguntas abiertas: ¿quién conecta YouTube y LinkedIn (C3)? Se propone que solo el admin, porque son sus cuentas.
 
 ### F1 · Entradas y blog público
 
@@ -140,7 +148,7 @@ Preguntas abiertas: ¿hace falta `recoverable` (recuperar la contraseña por cor
 - **C3.** Los borradores y los programados no aparecen en el listado público ni se pueden abrir por URL.
 - **C4.** Cuando un visitante abre la página de inicio (`/`), entonces ve la portada pública de Vaibmi.
 
-Preguntas abiertas: un borrador por URL, ¿404 o redirección? Se propone 404, para no confirmar que existe. ¿El slug se congela al publicar? Se propone que sí: cambiarlo rompería enlaces ya difundidos.
+Preguntas abiertas: ¿se guarda y se muestra quién escribió cada post? Hay que decidirlo antes de crear `Post`, también por lo que pasa con sus posts al quitar a un invitado. Un borrador por URL, ¿404 o redirección? Se propone 404, para no confirmar que existe. ¿El slug se congela al publicar? Se propone que sí: cambiarlo rompería enlaces ya difundidos.
 
 ### F2 · Programación y calendario
 
@@ -263,5 +271,5 @@ Todas las decisiones de partida están tomadas.
 | Webcam | Fuera de alcance por ahora |
 | Formato del contenido | Markdown |
 | Base de datos | PostgreSQL |
-| Acceso | Devise |
+| Acceso | Devise, por invitación desde el panel y sin registro público |
 | Despliegue | Kamal 2 en un VPS |

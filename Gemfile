@@ -40,7 +40,10 @@ gem "kamal", require: false
 gem "thruster", require: false
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
-gem "image_processing", "~> 1.2"
+gem "image_processing", "~> 2.3"
+
+gem "devise", "~> 5.0"
+gem "pundit", "~> 2.5"
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
@@ -60,6 +63,7 @@ group :development, :test do
 end
 
 group :test do
+  gem "simplecov", require: false
   gem "shoulda-matchers"
   gem "capybara"
   gem "cuprite"

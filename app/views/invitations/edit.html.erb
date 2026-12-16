@@ -1,0 +1,13 @@
+<section>
+  <h1>Elige tu contraseña</h1>
+  <%= render "shared/errors", record: @guest %>
+
+  <%= form_with model: @guest, url: invitation_path, method: :patch do |form| %>
+    <%= hidden_field_tag :token, params[:token] %>
+    <%= form.label :password, "Contraseña" %>
+    <%= form.password_field :password, autocomplete: "new-password" %>
+    <%= form.label :password_confirmation, "Repite la contraseña" %>
+    <%= form.password_field :password_confirmation, autocomplete: "new-password" %>
+    <%= form.submit "Entrar" %>
+  <% end %>
+</section>

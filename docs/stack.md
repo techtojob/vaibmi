@@ -30,7 +30,8 @@ Lo que trae Rails 8 por defecto más siete piezas externas: PostgreSQL, Devise, 
 
 ## Acceso y cuentas
 
-- Devise (`database_authenticatable`, `rememberable`, `validatable`). Sin `registerable`
+- Devise (`database_authenticatable`, `recoverable`, `rememberable`, `validatable`). Sin `registerable` (ver `docs/permissions.md`)
+- Pundit para los permisos. El rol es una columna de `User`: con dos roles fijos no compensan las tablas de `rolify`
 - OmniAuth: `omniauth-google-oauth2`, `omniauth-linkedin-openid` (o la estrategia que encaje con los ámbitos de LinkedIn; se confirma al implementar F0-C3), `omniauth-rails_csrf_protection`
 - Active Record Encryption para los tokens
 
@@ -45,6 +46,7 @@ Lo que trae Rails 8 por defecto más siete piezas externas: PostgreSQL, Devise, 
 - rspec-rails, factory_bot_rails, shoulda-matchers
 - Capybara + Cuprite (Chromium entra en la imagen con el primer spec de sistema que necesite JavaScript; hasta entonces, `rack_test`)
 - WebMock y VCR
+- SimpleCov para la cobertura, sin mínimo obligatorio
 
 ## Calidad
 
@@ -63,6 +65,6 @@ Lo que trae Rails 8 por defecto más siete piezas externas: PostgreSQL, Devise, 
 | `DATABASE_URL` | Conexión a PostgreSQL (en compose apunta al servicio `db`) |
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | OAuth de Google para YouTube |
 | `LINKEDIN_CLIENT_ID` / `LINKEDIN_CLIENT_SECRET` | OAuth de LinkedIn |
-| `APP_HOST` | Host público para construir los enlaces con UTM (`vaibmi.com`; en desarrollo `localhost:3000`) |
+| `APP_HOST` | Host público para los enlaces con UTM y los de los correos (`vaibmi.com`; en desarrollo `localhost:3000`) |
 
 Las claves de Active Record Encryption van en las credenciales de Rails (`bin/rails db:encryption:init`), no en variables sueltas.

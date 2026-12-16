@@ -40,7 +40,7 @@ Al pedir cada una, se apunta la fecha aquí. Al resolverse, el resultado.
 
 ## Cómo se modela
 
-- **`Connection`**: una por proveedor (un solo autor). Tokens cifrados y `expires_at`. «Válida» quiere decir no caducada y con más de 7 días por delante.
+- **`Connection`**: una por proveedor, compartida por todo el panel. Tokens cifrados y `expires_at`. «Válida» quiere decir no caducada y con más de 7 días por delante.
 - **`Distribution`**: una por post y canal. Su `external_id` es la marca de «ya publicado»: con él, **nunca se vuelve a publicar**.
 - **`Channels::Youtube` y `Channels::Linkedin`**: la Strategy. Cada una con `publish(distribution)` y `metrics(distribution)`. Los jobs de difusión y de métricas no saben de qué canal se trata; un canal nuevo (X, Bluesky, Mastodon, fuera del MVP) es una clase nueva.
 - **`MetricSnapshot`**: una foto por difusión, métrica y día. La recoge `SyncMetricsJob` una vez al día.

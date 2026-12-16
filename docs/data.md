@@ -18,7 +18,7 @@ Las reglas importantes van en la base de datos, no solo en una validación:
 - `distributions (post_id, channel)`: único (una difusión por canal y post)
 - `distributions.external_id`: único donde no es nulo. Es la garantía de que una publicación externa no se registra dos veces
 - `metric_snapshots (distribution_id, metric, captured_on)`: único. Es lo que hace idempotente la foto diaria
-- `connections.provider`: único (una cuenta por proveedor; hay un solo autor)
+- `connections.provider`: único (una cuenta por proveedor: las conexiones son del blog, no de cada usuario)
 - Check constraint en clips y efectos: `end_ms > start_ms`
 - Check constraint en posts: `publish_at` no nulo cuando `status = scheduled`
 
