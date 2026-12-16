@@ -5,12 +5,4 @@ class ApplicationPolicy
     @user = user
     @record = record
   end
-
-  def index? = false
-  def show? = false
-  def create? = false
-  def new? = create?
-  def update? = false
-  def edit? = update?
-  def destroy? = false
 end

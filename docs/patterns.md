@@ -13,7 +13,7 @@ Los seis de la especificación, más los que han entrado después. Cada uno espe
 ### Policy · `ApplicationPolicy`, `DashboardPolicy`, `UserPolicy`
 - **Estado:** aplicado el 2026-12-16, en `app/policies/` con Pundit.
 - **Problema:** admin e invitado no pueden hacer lo mismo, y preguntar por el rol en cada controlador y vista acaba dejando un hueco.
-- **Regla:** nadie pregunta `admin?` fuera de una política. `ApplicationPolicy` deniega todo; cada política abre lo suyo.
+- **Regla:** nadie pregunta `admin?` fuera de una política. Cada política declara solo las acciones que se usan; una sin declarar falla con `NoMethodError`.
 - **Alternativa descartada:** `rolify`, pensado para roles dinámicos.
 
 ### Adapter (gateway) · `Youtube::Client`, `Linkedin::Client`, `VideoRenderer`

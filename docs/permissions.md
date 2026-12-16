@@ -12,7 +12,7 @@ Al panel se entra **por invitación**. Leer el blog no necesita cuenta.
 
 - **Devise** con `database_authenticatable`, `recoverable`, `rememberable` y `validatable`. Contraseñas de 12 caracteres como mínimo.
 - **Sin `registerable`**: tener cuenta es tener acceso a `/admin`, así que un registro público abriría el panel a cualquiera.
-- **Pundit** decide qué puede hacer cada rol, en `app/policies/`. Todo está denegado salvo lo que la política permite, y `Admin::BaseController` falla si una acción no llama a `authorize`.
+- **Pundit** decide qué puede hacer cada rol, en `app/policies/`. Una acción que la política no declara falla, y `Admin::BaseController` también si una acción no llama a `authorize`.
 - **El rol por defecto es `guest`.** Un `admin` solo se crea desde las semillas o la consola; el panel ni lo crea ni lo quita.
 - **Invitación** (F0-C7): una cuenta sin contraseña. El enlace es un token firmado de Rails (`generates_token_for`) sin caducidad, que deja de valer al elegir contraseña o al quitar al invitado.
 - **`config.paranoid`**: ni el login ni la recuperación revelan si un correo tiene cuenta.
