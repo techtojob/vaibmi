@@ -23,7 +23,10 @@ docker compose up
 
 `db:prepare` crea tres bases: `vaibmi_development`, `vaibmi_development_queue` (Solid Queue, como en producción) y `vaibmi_test`.
 
+La primera vez, `db:prepare` carga también las semillas.
+
 - App: http://localhost:3000
+- Panel: http://localhost:3000/admin
 
 Los cuatro servicios: `web` (Rails), `jobs` (Solid Queue), `css` (Tailwind por polling) y `db` (PostgreSQL 17).
 
@@ -31,6 +34,20 @@ Para comprobar que Solid Queue está vivo (su log sale vacío en `docker compose
 
 ```bash
 docker compose exec db psql -U postgres -d vaibmi_development_queue -c "select kind, last_heartbeat_at from solid_queue_processes;"
+```
+
+---
+
+## Si ya lo tenías levantado
+
+Tras traer cambios con gemas, migraciones o semillas nuevas:
+
+```bash
+docker compose run --rm web bundle install
+docker compose run --rm web bin/rails db:prepare
+docker compose run --rm web bin/rails db:seed
+docker compose up -d
+docker compose restart web jobs
 ```
 
 ---
@@ -49,7 +66,11 @@ docker compose run --rm web bin/rails console
 
 ## Con qué se entra en desarrollo
 
-`db:seed` crea la cuenta del autor con contraseña conocida (`autor@vaibmi.test`), **solo en desarrollo**, con rol `admin` y detrás de una guarda `Rails.env.development?`. Que la contraseña esté escrita en el repo solo es seguro mientras esa guarda siga ahí.
+| Correo | Contraseña | Rol |
+|---|---|---|
+| `autor@vaibmi.test` | `vaibmi-desarrollo` | `admin` |
+
+La crea `db/seeds.rb`, **solo en desarrollo**. Que la contraseña esté escrita en el repo solo es seguro mientras la guarda `Rails.env.development?` siga ahí. Sembrar otra vez no pisa una contraseña que hayas cambiado.
 
 En desarrollo no sale ningún correo; quedan escritos en `log/development.log`. Ahí el enlace de una invitación sale partido en varias líneas. Para tenerlo entero:
 

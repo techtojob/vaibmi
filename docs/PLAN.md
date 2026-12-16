@@ -31,7 +31,7 @@ Al terminar: la app arranca con `docker compose up`, `/admin` pide sesión y la 
 - [x] Devise sin `registerable` y `Admin::BaseController` con `authenticate_user!` — F0-C1 (`spec/system/admin_access_spec.rb`) y F0-C2 — 2026-12-14. Devise 5.0.4 con `database_authenticatable`, `rememberable` y `validatable`. `/admin` con `Admin::DashboardController` mínimo y spec que vigila que todo `Admin::*` herede de `Admin::BaseController`. Vistas de Devise sin maquetar.
 - [x] Recuperar la contraseña con `recoverable`, sin revelar qué correos tienen cuenta — F0-C5 (`spec/system/password_recovery_spec.rb`) y F0-C6 — 2026-12-16
 - [x] Roles admin e invitado con Pundit, e invitar, reenviar y quitar invitados desde el panel — F0-C7 a F0-C10 (`spec/system/guest_management_spec.rb`, `spec/requests/guest_permissions_spec.rb`) — 2026-12-16. Vistas sin maquetar.
-- [ ] Semillas con la primera cuenta, con rol `admin`, solo en desarrollo
+- [x] Semillas con la primera cuenta, con rol `admin`, solo en desarrollo — 2026-12-16 (`spec/system/seeds_spec.rb`)
 - [ ] CI en GitHub Actions: RuboCop, Brakeman y RSpec
 - [x] `.env.example` con las variables de `docs/stack.md` — 2026-12-10
 - [ ] `docs/operations.md` revisado con lo que de verdad pasó al montar la base
