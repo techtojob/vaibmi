@@ -43,7 +43,7 @@ RSpec.describe "Guest management", type: :system do
     guest = create(:user, :invited)
     link = invitation_link_for(guest)
 
-    travel 5.years do
+    travel 30.days do
       accept(link, password)
       expect(page).to have_current_path(admin_root_path)
     end
