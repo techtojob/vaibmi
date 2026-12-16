@@ -30,7 +30,8 @@ Lo que trae Rails 8 por defecto más siete piezas externas: PostgreSQL, Devise, 
 
 ## Acceso y cuentas
 
-- Devise (`database_authenticatable`, `recoverable`, `rememberable`, `validatable`). Sin `registerable` ni `devise_invitable` (ver `docs/permissions.md`)
+- Devise (`database_authenticatable`, `recoverable`, `rememberable`, `validatable`). Sin `registerable` (ver `docs/permissions.md`)
+- Pundit para los permisos. El rol es una columna de `User`: con dos roles fijos no compensan las tablas de `rolify`
 - OmniAuth: `omniauth-google-oauth2`, `omniauth-linkedin-openid` (o la estrategia que encaje con los ámbitos de LinkedIn; se confirma al implementar F0-C3), `omniauth-rails_csrf_protection`
 - Active Record Encryption para los tokens
 

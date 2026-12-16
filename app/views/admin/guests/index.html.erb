@@ -1,0 +1,27 @@
+<section>
+  <h1>Invitados</h1>
+  <%= render "shared/errors", record: @guest %>
+
+  <%= form_with model: @guest, url: admin_guests_path, method: :post do |form| %>
+    <%= form.label :email, "Correo" %>
+    <%= form.email_field :email %>
+    <%= form.submit "Invitar" %>
+  <% end %>
+
+  <% if @guests.empty? %>
+    <p>No hay invitados.</p>
+  <% else %>
+    <ul>
+      <% @guests.each do |guest| %>
+        <li>
+          <%= guest.email %><%= " (pendiente)" if guest.invitation_pending? %>
+          <% if guest.invitation_pending? %>
+            <%= button_to "Reenviar", admin_guest_invitation_path(guest) %>
+          <% end %>
+          <%= button_to "Quitar", admin_guest_path(guest), method: :delete,
+                form: { data: { turbo_confirm: "¿Quitar a #{guest.email}? Perderá el acceso." } } %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
+</section>

@@ -5,17 +5,10 @@ RSpec.describe "Password recovery", type: :system do
   let(:old_password) { "contrasena-segura-123" }
   let(:new_password) { "contrasena-nueva-456" }
 
-  before { ActionMailer::Base.deliveries.clear }
-
   def request_recovery(email)
     visit new_user_password_path
     fill_in "Email", with: email
     click_button "Send me password reset instructions"
-  end
-
-  def emailed_link
-    body = ActionMailer::Base.deliveries.last.body.to_s
-    URI(Nokogiri::HTML(body).at_css("a")[:href]).request_uri
   end
 
   def choose_password(link, password, confirmation: password)
@@ -45,8 +38,8 @@ RSpec.describe "Password recovery", type: :system do
   it "F0-C5: el correo va solo a la cuenta y sale de vaibmi.com" do
     request_recovery(user.email)
 
-    expect(ActionMailer::Base.deliveries.size).to eq(1)
-    expect(ActionMailer::Base.deliveries.last).to have_attributes(to: [ user.email ], from: [ "no-reply@vaibmi.com" ])
+    expect(emails.size).to eq(1)
+    expect(emails.last).to have_attributes(to: [ user.email ], from: [ "no-reply@vaibmi.com" ])
   end
 
   it "F0-C5: la contraseña anterior deja de funcionar" do
@@ -158,6 +151,6 @@ RSpec.describe "Password recovery", type: :system do
     request_recovery("nadie@vaibmi.test")
 
     expect([ page.current_path, page.text ]).to eq(existing_account)
-    expect(ActionMailer::Base.deliveries.map(&:to)).to eq([ [ user.email ] ])
+    expect(emails.map(&:to)).to eq([ [ user.email ] ])
   end
 end

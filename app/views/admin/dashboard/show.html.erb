@@ -1,1 +1,6 @@
-<h1>Panel</h1>
+<section>
+  <h1>Panel</h1>
+  <% if policy(User).index? %>
+    <%= link_to "Invitados", admin_guests_path %>
+  <% end %>
+</section>

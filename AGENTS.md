@@ -26,7 +26,7 @@ El contenido atómico es el **Post**: Markdown con su introducción, que puede l
 
 ### Reglas del dominio
 
-- **Un solo blog, acceso por invitación.** No hay registro público: las cuentas se crean invitando desde `/admin`, y todas tienen el mismo acceso. Lo demás es el blog público, de solo lectura.
+- **Un solo blog, acceso por invitación.** No hay registro público: el admin invita y quita invitados desde `/admin`, y los invitados generan contenido. Leer el blog no necesita cuenta.
 - **La hora la decide el blog.** El vídeo se sube a YouTube como privado en cuanto está renderizado, y pasa a público cuando se publica el post. Nunca antes.
 - **Un post con vídeo no se publica si su vídeo no tiene `youtube_id`.** Se queda programado y el calendario lo marca con un aviso.
 - **Una `Distribution` con `external_id` nunca se vuelve a publicar.** Todo reintento es idempotente: publicar dos veces en LinkedIn es el fallo que más se ve y el que no se puede deshacer.
@@ -46,7 +46,7 @@ El contenido atómico es el **Post**: Markdown con su introducción, que puede l
 
 ## Stack técnico
 
-Ruby 4.0 · Rails 8.1 + PostgreSQL + Solid Queue (sin Redis) + Hotwire (Turbo + Stimulus) + importmap + Tailwind + ERB. Markdown con `commonmarker`. Vídeo con ffmpeg en la imagen y Active Storage en disco local. Acceso con Devise por invitación, sin registro público; cuentas conectadas con OmniAuth (Google y LinkedIn). Analítica con Ahoy sin cookies. Deploy con Kamal 2 a un VPS.
+Ruby 4.0 · Rails 8.1 + PostgreSQL + Solid Queue (sin Redis) + Hotwire (Turbo + Stimulus) + importmap + Tailwind + ERB. Markdown con `commonmarker`. Vídeo con ffmpeg en la imagen y Active Storage en disco local. Acceso con Devise por invitación, sin registro público, y permisos con Pundit; cuentas conectadas con OmniAuth (Google y LinkedIn). Analítica con Ahoy sin cookies. Deploy con Kamal 2 a un VPS.
 
 Ver `docs/stack.md` para versiones, gemas y variables de entorno.
 
@@ -97,7 +97,7 @@ Dividir si la tarea toca **más de un dominio** Y el cambio en cada dominio es l
 
 ### YAGNI
 - Se construye lo que pide un criterio, no lo que «hará falta»
-- Lo que está fuera del MVP (registro público, roles, blogs separados por usuario, comentarios, RSS, webcam, otras redes, varios idiomas) no entra ni «preparado»: nada de columnas, flags ni ramas de código para ello
+- Lo que está fuera del MVP (registro público, más roles que admin e invitado, blogs separados por usuario, comentarios, RSS, webcam, otras redes, varios idiomas) no entra ni «preparado»: nada de columnas, flags ni ramas de código para ello
 - Gemas fuera de `docs/stack.md`: se consultan antes de añadirlas, con el motivo y la alternativa sin gema
 
 ### Arquitectura
@@ -126,7 +126,7 @@ Dividir si la tarea toca **más de un dominio** Y el cambio en cada dominio es l
 - Sin llamadas HTTP ni ffmpeg dentro de una transacción
 
 ### Seguridad y acceso
-- Todo `/admin` exige sesión (`Admin::BaseController` con `authenticate_user!`). El blog público no hereda de ahí
+- Todo `/admin` exige sesión (`Admin::BaseController` con `authenticate_user!`) y un `authorize` de Pundit en cada acción. El blog público no hereda de ahí
 - Los borradores y los programados no se pueden abrir por URL pública
 - Los tokens de `Connection` van cifrados con Active Record Encryption y nunca se muestran ni se registran en logs
 - ffmpeg se invoca con un array de argumentos, nunca con una cadena interpolada

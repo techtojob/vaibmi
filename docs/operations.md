@@ -49,7 +49,13 @@ docker compose run --rm web bin/rails console
 
 ## Con qué se entra en desarrollo
 
-`db:seed` crea la cuenta del autor con contraseña conocida (`autor@vaibmi.test`), **solo en desarrollo**, detrás de una guarda `Rails.env.development?`. Que la contraseña esté escrita en el repo solo es seguro mientras esa guarda siga ahí.
+`db:seed` crea la cuenta del autor con contraseña conocida (`autor@vaibmi.test`), **solo en desarrollo**, con rol `admin` y detrás de una guarda `Rails.env.development?`. Que la contraseña esté escrita en el repo solo es seguro mientras esa guarda siga ahí.
+
+En desarrollo no sale ningún correo; quedan escritos en `log/development.log`. Ahí el enlace de una invitación sale partido en varias líneas. Para tenerlo entero:
+
+```bash
+docker compose exec web bin/rails runner 'puts "http://localhost:3000/invitation/edit?token=" + User.find_by!(email: ARGV[0]).generate_token_for(:invitation)' correo@ejemplo.com
+```
 
 ---
 

@@ -16,4 +16,11 @@ RSpec.describe "Admin authentication", type: :request do
     expect(response).to redirect_to(new_user_session_path)
     expect(response.body).not_to include("Panel")
   end
+
+  it "una acción de /admin que olvida authorize falla" do
+    sign_in create(:user, :admin)
+    allow_any_instance_of(Admin::DashboardController).to receive(:authorize)
+
+    expect { get "/admin" }.to raise_error(Pundit::AuthorizationNotPerformedError)
+  end
 end

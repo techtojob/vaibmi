@@ -8,7 +8,13 @@ Cada patrón tiene su ficha. Mientras solo existe en la especificación, su esta
 
 ## Patrones
 
-Los seis de la especificación. Cada uno espera a la tarea donde aparece su problema; no se introduce antes.
+Los seis de la especificación, más los que han entrado después. Cada uno espera a la tarea donde aparece su problema; no se introduce antes.
+
+### Policy · `ApplicationPolicy`, `DashboardPolicy`, `UserPolicy`
+- **Estado:** aplicado el 2026-12-16, en `app/policies/` con Pundit.
+- **Problema:** admin e invitado no pueden hacer lo mismo, y preguntar por el rol en cada controlador y vista acaba dejando un hueco.
+- **Regla:** nadie pregunta `admin?` fuera de una política. `ApplicationPolicy` deniega todo; cada política abre lo suyo.
+- **Alternativa descartada:** `rolify`, pensado para roles dinámicos.
 
 ### Adapter (gateway) · `Youtube::Client`, `Linkedin::Client`, `VideoRenderer`
 - **Estado:** previsto. Entra con F4a (`VideoRenderer`), F5 (`Youtube::Client`) y F6 (`Linkedin::Client`).

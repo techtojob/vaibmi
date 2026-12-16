@@ -30,9 +30,8 @@ Al terminar: la app arranca con `docker compose up`, `/admin` pide sesión y la 
 - [ ] `config.time_zone = "Europe/Madrid"` e idioma `es` con `rails-i18n`
 - [x] Devise sin `registerable` y `Admin::BaseController` con `authenticate_user!` — F0-C1 (`spec/system/admin_access_spec.rb`) y F0-C2 — 2026-12-14. Devise 5.0.4 con `database_authenticatable`, `rememberable` y `validatable`. `/admin` con `Admin::DashboardController` mínimo y spec que vigila que todo `Admin::*` herede de `Admin::BaseController`. Vistas de Devise sin maquetar.
 - [x] Recuperar la contraseña con `recoverable`, sin revelar qué correos tienen cuenta — F0-C5 (`spec/system/password_recovery_spec.rb`) y F0-C6 — 2026-12-16
-- [ ] Decidir cómo se retira el acceso a un invitado (pregunta abierta de F0)
-- [ ] Invitar usuarios desde el panel, con reenvío — F0-C7 y F0-C8
-- [ ] Semillas con la primera cuenta, solo en desarrollo
+- [x] Roles admin e invitado con Pundit, e invitar, reenviar y quitar invitados desde el panel — F0-C7 a F0-C10 (`spec/system/guest_management_spec.rb`, `spec/requests/guest_permissions_spec.rb`) — 2026-12-16. Vistas sin maquetar.
+- [ ] Semillas con la primera cuenta, con rol `admin`, solo en desarrollo
 - [ ] CI en GitHub Actions: RuboCop, Brakeman y RSpec
 - [x] `.env.example` con las variables de `docs/stack.md` — 2026-12-10
 - [ ] `docs/operations.md` revisado con lo que de verdad pasó al montar la base
@@ -41,7 +40,7 @@ Al terminar: la app arranca con `docker compose up`, `/admin` pide sesión y la 
 
 Al terminar: ya se puede escribir y publicar a mano.
 
-- [ ] Resolver las preguntas abiertas de F1 (404 de borradores, slug congelado)
+- [ ] Resolver las preguntas abiertas de F1 (autoría de los posts, 404 de borradores, slug congelado)
 - [ ] `Post` con estados `draft` / `scheduled` / `published` y sus transiciones (State ligero; registrar en `docs/patterns.md`)
 - [ ] CRUD de posts en `/admin` con previsualización Markdown y resaltado de código — F1-C1
 - [ ] Publicar a mano desde el panel
