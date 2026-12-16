@@ -28,8 +28,11 @@ Al terminar: la app arranca con `docker compose up`, `/admin` pide sesión y la 
 - [x] `bin/tailwindcss-poll` para el contenedor `css` (el watch no funciona en el bind mount de Windows) — 2026-12-10
 - [x] RSpec, FactoryBot, shoulda-matchers, Capybara + Cuprite, WebMock y VCR, con un spec de sistema de humo en verde — 2026-12-11. `spec/support/` configurado (`:rack_test` por defecto y `:cuprite` listo para cuando entre Chromium), `root "home#show"` como base backend de portada y `spec/system/home_spec.rb` (`F1-C4`) en verde.
 - [ ] `config.time_zone = "Europe/Madrid"` e idioma `es` con `rails-i18n`
-- [x] Devise sin `registerable` y `Admin::BaseController` con `authenticate_user!` — F0-C1 (`spec/system/admin_access_spec.rb`) y F0-C2 — 2026-12-14. Devise 5.0.4 con `database_authenticatable`, `rememberable` y `validatable`. Sin columnas de `recoverable` en la migración (pregunta abierta de F0). `/admin` con `Admin::DashboardController` mínimo y spec que vigila que todo `Admin::*` herede de `Admin::BaseController`. Vistas de Devise sin maquetar.
-- [ ] Semillas con la cuenta del autor, solo en desarrollo
+- [x] Devise sin `registerable` y `Admin::BaseController` con `authenticate_user!` — F0-C1 (`spec/system/admin_access_spec.rb`) y F0-C2 — 2026-12-14. Devise 5.0.4 con `database_authenticatable`, `rememberable` y `validatable`. `/admin` con `Admin::DashboardController` mínimo y spec que vigila que todo `Admin::*` herede de `Admin::BaseController`. Vistas de Devise sin maquetar.
+- [x] Recuperar la contraseña con `recoverable`, sin revelar qué correos tienen cuenta — F0-C5 (`spec/system/password_recovery_spec.rb`) y F0-C6 — 2026-12-16
+- [ ] Decidir cómo se retira el acceso a un invitado (pregunta abierta de F0)
+- [ ] Invitar usuarios desde el panel, con reenvío — F0-C7 y F0-C8
+- [ ] Semillas con la primera cuenta, solo en desarrollo
 - [ ] CI en GitHub Actions: RuboCop, Brakeman y RSpec
 - [x] `.env.example` con las variables de `docs/stack.md` — 2026-12-10
 - [ ] `docs/operations.md` revisado con lo que de verdad pasó al montar la base
@@ -121,5 +124,6 @@ Al terminar: se ve qué canal trae impacto a cada entrada.
 ## Despliegue
 
 - [ ] Kamal 2 a un VPS, con volumen persistente para Active Storage y `vaibmi.com`
+- [ ] Proveedor de correo (SMTP) en producción: sin él no llegan ni las recuperaciones ni las invitaciones
 - [ ] Pantalla de consentimiento de Google en producción (si no, el token de refresco caduca a los 7 días)
 - [ ] `docs/operations.md` con el despliegue, cuando exista

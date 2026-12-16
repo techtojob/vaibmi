@@ -8,7 +8,7 @@ Es la fuente de verdad del comportamiento: los criterios de aceptación de cada 
 
 ## Visión y alcance
 
-Un devlog personal con estudio integrado: escribes la entrada, grabas la pantalla, recortas el vídeo, lo subes a YouTube, lo difundes en LinkedIn y ves qué canal te trae impacto. Hay **un único autor**; el público solo lee.
+Un devlog personal con estudio integrado: escribes la entrada, grabas la pantalla, recortas el vídeo, lo subes a YouTube, lo difundes en LinkedIn y ves qué canal te trae impacto. Es **un solo blog** con acceso al panel **por invitación**; el público solo lee.
 
 ### Dentro del MVP
 
@@ -21,7 +21,7 @@ Un devlog personal con estudio integrado: escribes la entrada, grabas la pantall
 
 ### Fuera del MVP (YAGNI hasta que haga falta)
 
-- Multiusuario, comentarios, newsletter, RSS.
+- Registro público, roles, blogs separados por usuario, comentarios, newsletter, RSS.
 - Transiciones, música de fondo y webcam.
 - Otras redes (X, Bluesky, Mastodon): la arquitectura de canales las admite sin rediseñar.
 - Blog en varios idiomas.
@@ -43,7 +43,7 @@ Lo que trae Rails 8 por defecto más siete piezas externas: PostgreSQL, Devise, 
 | Grabación | `getDisplayMedia` + `MediaRecorder` (WebM) en un controlador Stimulus | APIs nativas del navegador, cero dependencias |
 | Edición y render | ffmpeg en la imagen Docker, envuelto en una clase propia | Las gemas de ffmpeg están poco mantenidas; son dos comandos |
 | Calendario | `simple_calendar` | Vista mensual en HTML, fácil de estilar con Tailwind |
-| Acceso | Devise sin el módulo `registerable` | Solo entra el autor |
+| Acceso | Devise con `recoverable` y sin `registerable` | Al panel se entra por invitación; el mismo enlace por correo sirve para elegir la contraseña y para recuperarla |
 | Cuentas conectadas | OmniAuth (Google y LinkedIn); tokens cifrados con Active Record Encryption | OAuth estándar sin reinventarlo |
 | YouTube | `google-apis-youtube_v3` | Subida reanudable y estadísticas oficiales |
 | LinkedIn | Cliente propio con Faraday contra `/rest/posts` | Son 3 o 4 endpoints; una gema no compensa |
@@ -127,11 +127,15 @@ Este documento es la fuente de verdad del comportamiento: **si la implementació
 ### F0 · Acceso y cuentas conectadas
 
 - **C1.** Dado que no he iniciado sesión, cuando visito `/admin`, entonces me lleva al login.
-- **C2.** No hay registro: ni enlace ni ruta. La cuenta del autor se crea con las semillas o la consola. *(Derivado de «Devise sin `registerable`».)*
+- **C2.** No hay registro público: ni enlace ni ruta. La primera cuenta se crea con las semillas o la consola; las demás, por invitación (C7).
 - **C3.** Cuando conecto YouTube o LinkedIn, entonces se guardan los tokens cifrados y veo cuándo caducan.
 - **C4.** Dada una conexión caducada o a menos de 7 días de caducar, cuando abro el panel, entonces veo un aviso para reconectar. No se intenta publicar en ese canal.
+- **C5.** Dada una cuenta, cuando pido recuperar la contraseña, entonces recibo un correo con un enlace para elegir otra. El enlace caduca a las 6 horas, sirve una sola vez y deja de valer si pido otro. Al cambiarla, la anterior deja de funcionar y se cierran las demás sesiones.
+- **C6.** Cuando el acceso o la recuperación fallan, entonces el mensaje es el mismo exista o no la cuenta.
+- **C7.** Dado que he iniciado sesión, cuando invito a alguien por su correo desde el panel, entonces se crea su cuenta y recibe un enlace para elegir su contraseña. Hasta que la elige no puede entrar. Sin sesión no se puede invitar.
+- **C8.** Dado un correo que ya tiene cuenta o que no es válido, cuando lo invito, entonces veo el error y no se envía nada. Dada una invitación caducada, cuando la reenvío, entonces llega un enlace nuevo y el anterior no vale.
 
-Preguntas abiertas: ¿hace falta `recoverable` (recuperar la contraseña por correo)? Hasta que se decida, no entra.
+Preguntas abiertas: ¿qué puede hacer un invitado? Se propone lo mismo que quien lo invita, sin roles. ¿Cuánto dura una invitación? Se propone lo mismo que una recuperación (6 horas), porque es el mismo enlace, y reenviarla si caduca. ¿Cómo se retira el acceso a alguien? Hay que decidirlo antes de implementar C7.
 
 ### F1 · Entradas y blog público
 
@@ -263,5 +267,5 @@ Todas las decisiones de partida están tomadas.
 | Webcam | Fuera de alcance por ahora |
 | Formato del contenido | Markdown |
 | Base de datos | PostgreSQL |
-| Acceso | Devise |
+| Acceso | Devise, por invitación desde el panel y sin registro público |
 | Despliegue | Kamal 2 en un VPS |

@@ -1,13 +1,16 @@
 # Acceso
 
-Hay **un único autor** y un público que solo lee. No hay roles, ni Pundit, ni invitaciones: con una persona, una matriz de permisos sería YAGNI.
+Al panel se entra **por invitación**; el público solo lee. Todas las cuentas tienen el mismo acceso: sin roles ni Pundit, una matriz de permisos sería YAGNI.
 
 ## Mecanismo
 
-- **Devise** con `database_authenticatable`, `rememberable` y `validatable`. **Sin `registerable`**: no existe ruta ni enlace de registro. Sin `recoverable` hasta que se decida (pregunta abierta en F0).
+- **Devise** con `database_authenticatable`, `recoverable`, `rememberable` y `validatable`. Contraseñas de 12 caracteres como mínimo.
+- **Sin `registerable`**: tener cuenta es tener acceso a `/admin`, así que un registro público abriría el panel a cualquiera.
+- **Invitación** (F0-C7): crea la cuenta y envía el enlace de `recoverable` para elegir contraseña. No hace falta `devise_invitable`.
+- **`config.paranoid`**: ni el login ni la recuperación revelan si un correo tiene cuenta.
 - **`/admin` deniega por defecto**: todos los controladores del panel heredan de `Admin::BaseController`, que lleva `before_action :authenticate_user!`. Un controlador de admin que no herede de ahí es un fallo de seguridad, y hay spec que lo vigila.
 - **El blog público no hereda de `Admin::BaseController`.** Solo expone posts `published`: la consulta pública parte de un scope (`Post.published`), nunca de `Post.all` con un filtro en la vista.
-- La cuenta del autor se crea con `db/seeds.rb` en desarrollo y con la consola en producción.
+- La primera cuenta se crea con `db/seeds.rb` en desarrollo y con la consola en producción; las demás, por invitación.
 
 ## Lo público
 

@@ -1,10 +1,21 @@
 require "rails_helper"
 
 RSpec.describe "Admin access", type: :system do
-  it "F0-C1: sin sesión, /admin lleva al login" do
+  def log_in(email:, password:)
+    visit new_user_session_path
+    fill_in "Email", with: email
+    fill_in "Password", with: password
+    click_button "Log in"
+  end
+
+  def expect_admin_to_require_login
     visit "/admin"
 
     expect(page).to have_current_path(new_user_session_path)
+  end
+
+  it "F0-C1: sin sesión, /admin lleva al login" do
+    expect_admin_to_require_login
   end
 
   it "F0-C1: con sesión, /admin abre el panel" do
@@ -16,6 +27,43 @@ RSpec.describe "Admin access", type: :system do
     click_button "Log in"
 
     expect(page).to have_current_path(admin_root_path)
+  end
+
+  it "F0-C1: con la contraseña equivocada no se entra" do
+    user = create(:user)
+
+    log_in(email: user.email, password: "otra-contrasena-123")
+
+    expect(page).to have_content("Invalid email or password.")
+    expect_admin_to_require_login
+  end
+
+  it "F0-C1: con los campos vacíos no se entra" do
+    create(:user)
+
+    log_in(email: "", password: "")
+
+    expect_admin_to_require_login
+  end
+
+  it "F0-C1: una cuenta borrada pierde la sesión que tenía abierta" do
+    user = create(:user)
+    log_in(email: user.email, password: user.password)
+
+    user.destroy!
+
+    expect_admin_to_require_login
+  end
+
+  it "F0-C6: el login responde lo mismo exista o no la cuenta" do
+    user = create(:user)
+
+    log_in(email: user.email, password: "otra-contrasena-123")
+    expect(page).to have_content("Invalid email or password.")
+    existing_account = page.text
+    log_in(email: "nadie@vaibmi.test", password: "otra-contrasena-123")
+
+    expect(page.text).to eq(existing_account)
   end
 
   it "F0-C2: no hay ruta de registro" do

@@ -30,7 +30,7 @@ Lo que trae Rails 8 por defecto más siete piezas externas: PostgreSQL, Devise, 
 
 ## Acceso y cuentas
 
-- Devise (`database_authenticatable`, `rememberable`, `validatable`). Sin `registerable`
+- Devise (`database_authenticatable`, `recoverable`, `rememberable`, `validatable`). Sin `registerable` ni `devise_invitable` (ver `docs/permissions.md`)
 - OmniAuth: `omniauth-google-oauth2`, `omniauth-linkedin-openid` (o la estrategia que encaje con los ámbitos de LinkedIn; se confirma al implementar F0-C3), `omniauth-rails_csrf_protection`
 - Active Record Encryption para los tokens
 
@@ -63,6 +63,6 @@ Lo que trae Rails 8 por defecto más siete piezas externas: PostgreSQL, Devise, 
 | `DATABASE_URL` | Conexión a PostgreSQL (en compose apunta al servicio `db`) |
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | OAuth de Google para YouTube |
 | `LINKEDIN_CLIENT_ID` / `LINKEDIN_CLIENT_SECRET` | OAuth de LinkedIn |
-| `APP_HOST` | Host público para construir los enlaces con UTM (`vaibmi.com`; en desarrollo `localhost:3000`) |
+| `APP_HOST` | Host público para los enlaces con UTM y los de los correos (`vaibmi.com`; en desarrollo `localhost:3000`) |
 
 Las claves de Active Record Encryption van en las credenciales de Rails (`bin/rails db:encryption:init`), no en variables sueltas.
