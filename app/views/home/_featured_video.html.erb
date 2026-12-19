@@ -1,0 +1,47 @@
+<%# locals: (post:, label: "Última entrada", cta_label: "Leer entrada", video_side: :left) -%>
+<% if post.present? %>
+  <section class="bg-plum py-14">
+    <div class="max-w-5xl mx-auto px-7">
+      <span class="font-mono text-xs uppercase tracking-widest text-mist"><%= label %></span>
+
+      <div class="mt-5 grid gap-6 lg:grid-cols-2 lg:items-center">
+        <div class="<%= class_names("aspect-video rounded-3xl bg-black overflow-hidden grid place-items-center", "lg:order-2" => video_side.to_sym == :right) %>">
+          <% if post.youtube_id.present? %>
+            <iframe
+              src="https://www.youtube.com/embed/<%= post.youtube_id %>"
+              title="<%= post.title %>"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+              class="w-full h-full"></iframe>
+          <% else %>
+            <div class="w-18 h-18 rounded-full bg-wine grid place-items-center" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="w-7 h-7 fill-on-wine ml-1">
+                <polygon points="6,4 20,12 6,20" />
+              </svg>
+            </div>
+          <% end %>
+        </div>
+
+        <div>
+          <% if post.tag.present? %>
+            <span class="inline-block rounded-full px-4 py-2 font-mono text-xs uppercase tracking-widest bg-wine text-on-wine">
+              <%= post.tag %>
+            </span>
+          <% end %>
+
+          <h2 class="my-3.5 font-black tracking-tighter leading-none text-3xl md:text-4xl">
+            <%= post.title %>
+          </h2>
+
+          <p class="mb-5 text-base text-mist"><%= post.intro %></p>
+
+          <% if post.url.present? %>
+            <%= link_to cta_label, post.url,
+                  class: "inline-flex items-center min-h-11 rounded-full px-6 py-3 font-bold bg-wine text-on-wine hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </section>
+<% end %>

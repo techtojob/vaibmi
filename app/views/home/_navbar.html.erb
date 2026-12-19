@@ -1,0 +1,22 @@
+<header>
+  <nav aria-label="Principal" class="max-w-5xl mx-auto px-7 py-5 flex items-center justify-between gap-4">
+    <%= link_to root_path,
+          class: "font-black tracking-tighter text-2xl inline-flex items-center min-h-11 rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" do %>
+      vaibmi<span class="text-dot">.</span>
+    <% end %>
+
+    <div class="flex items-center gap-2.5">
+      <%= link_to "Inicio", root_path,
+            aria: { current: "page" },
+            class: "inline-flex items-center min-h-11 rounded-full px-4 py-2 text-sm bg-plum text-white hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" %>
+
+      <% if user_signed_in? %>
+        <%= link_to "Panel", admin_root_path,
+              class: "inline-flex items-center min-h-11 rounded-full px-4 py-2 text-sm font-bold bg-wine text-on-wine hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" %>
+      <% else %>
+        <%= link_to "Entrar", new_user_session_path,
+              class: "inline-flex items-center min-h-11 rounded-full px-4 py-2 text-sm font-bold bg-wine text-on-wine hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" %>
+      <% end %>
+    </div>
+  </nav>
+</header>

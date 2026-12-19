@@ -1,4 +1,11 @@
-<section>
-  <h1>Vaibmi</h1>
-</section>
+<%= render "home/navbar" %>
+
+<main>
+  <%= render "home/hero" %>
+  <%= render "home/featured_video", post: @featured_post %>
+  <%= render "home/recent_posts", posts: @recent_posts %>
+  <%= render "home/how_it_works" %>
+</main>
+
+<%= render "home/footer" %>
 

@@ -1,0 +1,38 @@
+<%# locals: (posts:, title: "Entradas recientes", cta_label: "Leer el blog", cta_href: nil) -%>
+<% if posts.present? %>
+  <section class="py-14">
+    <div class="max-w-5xl mx-auto px-7">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+        <h2 class="font-black tracking-tighter text-3xl md:text-4xl">
+          <%= title %><span class="text-dot">.</span>
+        </h2>
+
+        <% if cta_href.present? %>
+          <%= link_to cta_label, cta_href,
+                class: "inline-flex items-center min-h-11 rounded-full px-4 py-2 text-sm font-bold bg-plum text-white hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" %>
+        <% end %>
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <% posts.each do |post| %>
+          <article class="rounded-3xl p-6 bg-plum hover:brightness-125">
+            <% if post.meta.present? %>
+              <span class="font-mono text-xs uppercase tracking-widest text-mist"><%= post.meta %></span>
+            <% end %>
+
+            <h3 class="mt-3 mb-2 font-black tracking-tight text-xl leading-tight">
+              <% if post.url.present? %>
+                <%= link_to post.title, post.url,
+                      class: "rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" %>
+              <% else %>
+                <%= post.title %>
+              <% end %>
+            </h3>
+
+            <p class="text-base text-mist"><%= post.intro %></p>
+          </article>
+        <% end %>
+      </div>
+    </div>
+  </section>
+<% end %>
