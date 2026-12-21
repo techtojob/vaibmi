@@ -1,1 +1,34 @@
 @import "tailwindcss";
+
+@theme {
+  /* Paleta por defecto: Henry */
+  --color-black: #05161A;
+  --color-plum: #072E33;
+  --color-wine: #0C7075;
+  --color-on-wine: #FFFFFF;
+  --color-mist: #6DA5C0;
+  --color-white: #FFFFFF;
+  --color-dot: #0F969C;
+}
+
+@layer base {
+  [data-palette="marcos"] {
+    --color-black: #0C0C14;
+    --color-plum: #44142C;
+    --color-wine: #642444;
+    --color-on-wine: #FFFFFF;
+    --color-mist: #E4E4EC;
+    --color-dot: #642444;
+  }
+
+  [data-palette="lucas"] {
+    --color-black: #14171C;
+    --color-plum: #37403F;
+    --color-wine: #818576;
+    --color-on-wine: #14171C;
+    --color-mist: #B6B49F;
+    --color-dot: #B6B49F;
+  }
+
+  /* melquisedec y paula: pendientes de ajuste de contraste WCAG 2.1 (ver docs/prototipo/handoff.md) */
+}

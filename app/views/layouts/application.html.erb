@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
   <head>
     <title><%= content_for(:title) || "Vaibmi" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -23,13 +23,15 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
-    <% flash.each do |_type, message| %>
-      <p role="status"><%= message %></p>
+  <body class="bg-black text-white antialiased min-h-screen">
+    <% if flash.any? %>
+      <div class="max-w-5xl mx-auto px-7 pt-4 space-y-2">
+        <% flash.each do |_type, message| %>
+          <p role="status" class="rounded-3xl px-6 py-4 bg-wine text-on-wine"><%= message %></p>
+        <% end %>
+      </div>
     <% end %>
 
-    <main class="container mx-auto mt-28 px-5 flex">
-      <%= yield %>
-    </main>
+    <%= yield %>
   </body>
 </html>
