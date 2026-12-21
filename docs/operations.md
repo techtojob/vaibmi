@@ -62,6 +62,8 @@ docker compose logs -f jobs                   # jobs: publicación, render, subi
 docker compose run --rm web bin/rails console
 ```
 
+**Refresco automático del navegador:** en desarrollo `Dev::LiveReload` (`lib/dev/live_reload.rb`) hace polling cada 1,5 s sobre `app/`, `config/routes.rb`, `config/locales/` y `app/assets/builds/tailwind.css`. Si solo cambia el CSS actualiza la hoja de estilos sin recargar la página; si cambia código o vistas recarga la pestaña. Para desactivarlo en local: `LIVE_RELOAD=0` en `.env` y reiniciar `web`. Si editas código que corre en Solid Queue sigue haciendo falta `docker compose restart jobs`.
+
 ---
 
 ## Con qué se entra en desarrollo
