@@ -1,6 +1,8 @@
 class User < ApplicationRecord
   devise :database_authenticatable, :recoverable, :rememberable, :validatable
 
+  has_many :posts, dependent: :nullify
+
   enum :role, { admin: "admin", guest: "guest" }, default: "guest", validate: true
 
   scope :invitation_pending, -> { guest.where(encrypted_password: "") }

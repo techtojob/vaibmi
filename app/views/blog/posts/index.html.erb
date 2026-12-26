@@ -1,0 +1,48 @@
+<div class="max-w-5xl mx-auto px-7 pb-20">
+  <%= render "shared/public_nav" %>
+
+  <header class="py-8">
+    <h1 class="font-black tracking-tighter leading-[0.95] text-5xl md:text-7xl text-white">
+      Blog<span class="text-wine">.</span>
+    </h1>
+  </header>
+
+  <% if @posts.any? %>
+    <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <% @posts.each do |post| %>
+        <article class="rounded-3xl p-6 bg-plum hover:brightness-125 transition">
+          <%= link_to blog_post_path(post), class: "block h-full" do %>
+            <p class="font-mono text-xs uppercase tracking-widest text-mist mb-3">
+              <%= post.published_at&.strftime("%d/%m/%Y") %>
+            </p>
+            <h2 class="font-black tracking-tight text-xl leading-tight text-white mb-3">
+              <%= post.title %>
+            </h2>
+            <% if post.intro.present? %>
+              <p class="text-sm leading-relaxed text-mist"><%= post.intro %></p>
+            <% end %>
+          <% end %>
+        </article>
+      <% end %>
+    </section>
+
+    <% if @page > 1 || @has_next_page %>
+      <nav aria-label="Paginación" class="flex items-center justify-between gap-4 pt-12">
+        <div>
+          <% if @page > 1 %>
+            <%= link_to "Anterior", blog_posts_path(page: @page - 1), class: "rounded-full px-6 py-3 text-sm font-bold bg-plum text-white hover:brightness-125" %>
+          <% end %>
+        </div>
+        <div>
+          <% if @has_next_page %>
+            <%= link_to "Siguiente", blog_posts_path(page: @page + 1), class: "rounded-full px-6 py-3 text-sm font-bold bg-plum text-white hover:brightness-125" %>
+          <% end %>
+        </div>
+      </nav>
+    <% end %>
+  <% else %>
+    <section class="rounded-3xl p-8 bg-plum text-mist">
+      Todavía no hay entradas publicadas.
+    </section>
+  <% end %>
+</div>

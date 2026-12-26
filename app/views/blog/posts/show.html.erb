@@ -1,0 +1,27 @@
+<% content_for(:title) { "#{@post.title} · Vaibmi" } %>
+
+<div class="max-w-5xl mx-auto px-7 pb-20">
+  <%= render "shared/public_nav" %>
+
+  <article class="py-8 max-w-3xl">
+    <div class="mb-6">
+      <%= link_to "← Volver al blog", blog_posts_path, class: "rounded-full px-4 py-2 text-sm font-bold bg-plum text-white hover:brightness-125" %>
+    </div>
+
+    <header class="mb-10">
+      <p class="font-mono text-xs uppercase tracking-widest text-mist mb-4">
+        <%= @post.published_at&.strftime("%d/%m/%Y") %>
+      </p>
+      <h1 class="font-black tracking-tighter leading-[0.95] text-4xl md:text-6xl text-white">
+        <%= @post.title %><span class="text-wine">.</span>
+      </h1>
+      <% if @post.intro.present? %>
+        <p class="text-lg leading-relaxed text-mist mt-6"><%= @post.intro %></p>
+      <% end %>
+    </header>
+
+    <div class="space-y-6 text-base leading-relaxed text-white [&_h2]:font-black [&_h2]:tracking-tighter [&_h2]:text-2xl [&_h2]:md:text-3xl [&_h2]:mt-10 [&_h3]:font-bold [&_h3]:text-xl [&_h3]:mt-8 [&_pre]:rounded-3xl [&_pre]:p-6 [&_pre]:bg-plum [&_pre]:overflow-x-auto [&_pre]:font-mono [&_pre]:text-sm [&_a]:bg-wine [&_a]:text-white [&_a]:px-1.5 [&_a]:rounded">
+      <%= MarkdownRenderer.render(@post.body) %>
+    </div>
+  </article>
+</div>

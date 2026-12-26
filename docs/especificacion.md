@@ -148,7 +148,10 @@ Leer el blog no necesita cuenta. Preguntas abiertas: ¿quién conecta YouTube y 
 - **C3.** Los borradores y los programados no aparecen en el listado público ni se pueden abrir por URL.
 - **C4.** Cuando un visitante abre la página de inicio (`/`), entonces ve la portada pública de Vaibmi.
 
-Preguntas abiertas: ¿se guarda y se muestra quién escribió cada post? Hay que decidirlo antes de crear `Post`, también por lo que pasa con sus posts al quitar a un invitado. Un borrador por URL, ¿404 o redirección? Se propone 404, para no confirmar que existe. ¿El slug se congela al publicar? Se propone que sí: cambiarlo rompería enlaces ya difundidos.
+Decisiones cerradas de F1:
+- **Autoría:** cada post guarda `user_id` opcional (`on_delete: :nullify`). Si se quita a un invitado (`F0-C9`), sus entradas publicadas se conservan con autor nulo.
+- **Borradores y programados por URL:** devuelven `404 Not Found`, para no confirmar que existen.
+- **Slug congelado:** una vez publicado el post, el `slug` no se puede cambiar (cambiarlo rompería enlaces ya difundidos).
 
 ### F2 · Programación y calendario
 

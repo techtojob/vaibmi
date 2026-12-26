@@ -1,0 +1,8 @@
+<div class="max-w-5xl mx-auto px-7 py-14">
+  <div class="mb-8">
+    <%= link_to "← Entradas", admin_posts_path, class: "rounded-full px-4 py-2 text-sm font-bold bg-plum text-white hover:brightness-125" %>
+    <h1 class="font-black tracking-tighter text-4xl md:text-5xl text-white mt-6">Nueva entrada<span class="text-wine">.</span></h1>
+  </div>
+
+  <%= render "form", post: @post, submit_label: "Guardar borrador" %>
+</div>
