@@ -1,0 +1,43 @@
+<div class="max-w-5xl mx-auto px-7 py-14">
+  <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+    <div>
+      <p class="font-mono text-xs uppercase tracking-widest text-mist mb-2">Panel · Administración</p>
+      <h1 class="font-black tracking-tighter text-4xl md:text-5xl text-white">Entradas<span class="text-wine">.</span></h1>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <%= link_to "Panel", admin_root_path, class: "rounded-full px-5 py-3 text-sm font-bold bg-plum text-white hover:brightness-125" %>
+      <%= link_to "Nueva entrada", new_admin_post_path, class: "rounded-full px-6 py-3 text-sm font-bold bg-wine text-white hover:brightness-125" %>
+    </div>
+  </div>
+
+  <% if @posts.any? %>
+    <div class="space-y-3">
+      <% @posts.each do |post| %>
+        <article class="flex flex-wrap items-center justify-between gap-4 rounded-3xl px-6 py-4 bg-plum">
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-3 mb-1">
+              <span class="rounded-full px-3 py-1 font-mono text-xs uppercase tracking-widest <%= post_status_classes(post) %>">
+                <%= post_status_label(post) %>
+              </span>
+              <span class="font-mono text-xs uppercase tracking-widest text-mist">
+                /<%= post.slug %>
+              </span>
+            </div>
+            <h2 class="font-bold text-lg text-white truncate"><%= post.title %></h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <%= link_to "Previsualizar", admin_post_path(post), class: "rounded-full px-4 py-2 text-sm font-bold bg-black text-white hover:brightness-125" %>
+            <%= link_to "Editar", edit_admin_post_path(post), class: "rounded-full px-4 py-2 text-sm font-bold bg-black text-white hover:brightness-125" %>
+            <%= button_to "Eliminar", admin_post_path(post), method: :delete, class: "rounded-full px-4 py-2 text-sm font-bold bg-black text-mist hover:brightness-125 cursor-pointer" %>
+          </div>
+        </article>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="rounded-3xl p-8 bg-plum text-mist">
+      Todavía no hay entradas. Crea tu primer borrador para empezar.
+    </div>
+  <% end %>
+</div>

@@ -32,7 +32,7 @@ Los seis de la especificación, más los que han entrado después. Cada uno espe
 - **Interfaz:** `ffmpeg_filter` y `preview_style`. Un efecto nuevo es una clase nueva.
 
 ### State (ligero) · enums de `Post`, `Video` y `Distribution`
-- **Estado:** previsto. Entra con F1 (`Post`), F4a (`Video`) y F5/F6 (`Distribution`).
+- **Estado:** aplicado el 2026-12-26 en `app/models/post.rb` (`draft` / `scheduled` / `published` + `publish!`). Previsto para `Video` (F4a) y `Distribution` (F5/F6).
 - **Problema:** transiciones de estado repartidas por controladores y jobs, sin validar el estado de origen.
 - **Forma:** `enum` más métodos de transición con nombre de verbo (`publish!`, `schedule!`, `mark_ready!`) que comprueban el estado de origen. Sin gemas (AASM descartada: tres máquinas pequeñas no la justifican).
 

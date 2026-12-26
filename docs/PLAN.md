@@ -40,12 +40,12 @@ Al terminar: la app arranca con `docker compose up`, `/admin` pide sesión y la 
 
 Al terminar: ya se puede escribir y publicar a mano.
 
-- [ ] Resolver las preguntas abiertas de F1 (autoría de los posts, 404 de borradores, slug congelado)
-- [ ] `Post` con estados `draft` / `scheduled` / `published` y sus transiciones (State ligero; registrar en `docs/patterns.md`)
-- [ ] CRUD de posts en `/admin` con previsualización Markdown y resaltado de código — F1-C1
-- [ ] Publicar a mano desde el panel
-- [ ] `/blog` y `/blog/:slug` con el vídeo de YouTube incrustado si lo tiene — F1-C2
-- [ ] Lo no publicado no aparece ni se abre por URL — F1-C3
+- [x] Resolver las preguntas abiertas de F1 (autoría de los posts, 404 de borradores, slug congelado) — 2026-12-26. Autoría opcional `user_id` con `on_delete: :nullify`, 404 para borradores/programados por URL y slug congelado al publicar.
+- [x] `Post` con estados `draft` / `scheduled` / `published` y sus transiciones (State ligero; registrar en `docs/patterns.md`) — 2026-12-26.
+- [x] CRUD de posts en `/admin` con previsualización Markdown y resaltado de código — F1-C1 — 2026-12-26 (`spec/system/admin_posts_spec.rb`, `commonmarker`).
+- [x] Publicar a mano desde el panel — 2026-12-26 (`POST /admin/posts/:id/publish`).
+- [x] `/blog` y `/blog/:slug` con el vídeo de YouTube incrustado si lo tiene — F1-C2 — 2026-12-26 (`spec/system/blog_spec.rb`; el vídeo incrustado se conectará en Fase 3 cuando exista `Video`).
+- [x] Lo no publicado no aparece ni se abre por URL — F1-C3 — 2026-12-26 (`spec/requests/blog_posts_spec.rb`, `spec/system/blog_spec.rb`).
 
 ## Fase 2 · F2 · Programación y calendario
 
