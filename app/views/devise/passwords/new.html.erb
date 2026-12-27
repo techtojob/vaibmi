@@ -1,0 +1,12 @@
+<section>
+  <h1>¿Has olvidado la contraseña?</h1>
+  <%= render "shared/errors", record: resource %>
+
+  <%= form_with model: resource, scope: resource_name, url: password_path(resource_name), method: :post do |form| %>
+    <%= form.label :email, "Correo" %>
+    <%= form.email_field :email, autofocus: true, autocomplete: "email" %>
+    <%= form.submit "Enviar el enlace" %>
+  <% end %>
+
+  <%= link_to "Entrar", new_session_path(resource_name) %>
+</section>

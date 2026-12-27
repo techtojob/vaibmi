@@ -72,8 +72,8 @@ RSpec.describe "Guest management", type: :system do
     guest = create(:user, :invited)
 
     visit new_user_session_path
-    fill_in "Email", with: guest.email
-    click_button "Log in"
+    fill_in "Correo", with: guest.email
+    click_button "Entrar"
     visit "/admin"
 
     expect(page).to have_current_path(new_user_session_path)
@@ -135,9 +135,9 @@ RSpec.describe "Guest management", type: :system do
     guest = create(:user)
     using_session(:guest) do
       visit new_user_session_path
-      fill_in "Email", with: guest.email
-      fill_in "Password", with: guest.password
-      click_button "Log in"
+      fill_in "Correo", with: guest.email
+      fill_in "Contraseña", with: guest.password
+      click_button "Entrar"
       visit "/admin"
       expect(page).to have_current_path(admin_root_path)
     end

@@ -1,0 +1,15 @@
+<section>
+  <h1>Entrar</h1>
+
+  <%= form_with model: resource, scope: resource_name, url: session_path(resource_name) do |form| %>
+    <%= form.label :email, "Correo" %>
+    <%= form.email_field :email, autofocus: true, autocomplete: "email" %>
+    <%= form.label :password, "Contraseña" %>
+    <%= form.password_field :password, autocomplete: "current-password" %>
+    <%= form.check_box :remember_me %>
+    <%= form.label :remember_me, "Recordarme" %>
+    <%= form.submit "Entrar" %>
+  <% end %>
+
+  <%= link_to "¿Has olvidado la contraseña?", new_password_path(resource_name) %>
+</section>

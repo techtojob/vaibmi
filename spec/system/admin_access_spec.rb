@@ -3,9 +3,9 @@ require "rails_helper"
 RSpec.describe "Admin access", type: :system do
   def log_in(email:, password:)
     visit new_user_session_path
-    fill_in "Email", with: email
-    fill_in "Password", with: password
-    click_button "Log in"
+    fill_in "Correo", with: email
+    fill_in "Contraseña", with: password
+    click_button "Entrar"
   end
 
   def expect_admin_to_require_login
@@ -22,9 +22,9 @@ RSpec.describe "Admin access", type: :system do
     user = create(:user)
 
     visit "/admin"
-    fill_in "Email", with: user.email
-    fill_in "Password", with: user.password
-    click_button "Log in"
+    fill_in "Correo", with: user.email
+    fill_in "Contraseña", with: user.password
+    click_button "Entrar"
 
     expect(page).to have_current_path(admin_root_path)
   end
@@ -34,7 +34,7 @@ RSpec.describe "Admin access", type: :system do
 
     log_in(email: user.email, password: "otra-contrasena-123")
 
-    expect(page).to have_content("Invalid email or password.")
+    expect(page).to have_content("El correo o la contraseña no son correctos.")
     expect_admin_to_require_login
   end
 
@@ -59,7 +59,7 @@ RSpec.describe "Admin access", type: :system do
     user = create(:user)
 
     log_in(email: user.email, password: "otra-contrasena-123")
-    expect(page).to have_content("Invalid email or password.")
+    expect(page).to have_content("El correo o la contraseña no son correctos.")
     existing_account = page.text
     log_in(email: "nadie@vaibmi.test", password: "otra-contrasena-123")
 
