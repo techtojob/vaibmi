@@ -1,0 +1,22 @@
+<%# locals: (post:) -%>
+<article class="flex flex-wrap items-center justify-between gap-4 rounded-3xl px-6 py-4 bg-plum">
+  <div class="min-w-0 flex-1">
+    <div class="flex flex-wrap items-center gap-3 mb-1">
+      <%= render "admin/posts/status", post: %>
+      <span class="font-mono text-xs uppercase tracking-widest text-mist">/<%= post.slug %></span>
+    </div>
+    <h2 class="font-bold text-lg truncate"><%= post.title %></h2>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-2">
+    <%= render "shared/button", label: "Previsualizar", url: admin_post_path(post), variant: :dark, size: :small %>
+    <% if policy(post).edit? %>
+      <%= render "shared/button", label: "Editar", url: edit_admin_post_path(post), variant: :dark, size: :small %>
+    <% end %>
+    <% if policy(post).destroy? %>
+      <%= button_to "Eliminar", admin_post_path(post), method: :delete,
+            class: button_classes(variant: :dark, size: :small),
+            form: { data: { turbo_confirm: "¿Eliminar «#{post.title}»? No se puede deshacer." } } %>
+    <% end %>
+  </div>
+</article>

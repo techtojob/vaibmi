@@ -44,6 +44,7 @@ gem "image_processing", "~> 2.3"
 
 gem "devise", "~> 5.0"
 gem "pundit", "~> 2.5"
+gem "commonmarker"
 
 # Textos de Rails en español: errores de validación, fechas y números
 gem "rails-i18n", "~> 8.1"

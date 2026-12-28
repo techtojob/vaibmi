@@ -1,0 +1,4 @@
+<%= render "shared/button", label: "← Entradas", url: admin_posts_path, size: :small %>
+<h1 class="my-6 font-black tracking-tighter text-4xl md:text-5xl">Nueva entrada<span class="text-dot">.</span></h1>
+
+<%= render "form", post: @post, submit_label: "Guardar borrador" %>

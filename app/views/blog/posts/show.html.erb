@@ -1,0 +1,7 @@
+<% content_for(:title) { "#{@post.title} · Vaibmi" } %>
+
+<div class="mb-6">
+  <%= render "shared/button", label: "← Volver al blog", url: blog_posts_path, size: :small %>
+</div>
+
+<%= render "shared/post", post: @post, eyebrow: l(@post.published_at.to_date) %>

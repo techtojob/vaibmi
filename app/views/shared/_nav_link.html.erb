@@ -1,0 +1,3 @@
+<%# locals: (label:, url:, active:) -%>
+<%= render "shared/button", label:, url:, variant: (active ? :secondary : :plain), size: :small,
+      aria: { current: ("page" if current_page?(url)) } %>

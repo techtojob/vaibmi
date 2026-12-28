@@ -1,1 +1,13 @@
 @import "tailwindcss";
+@import "./markdown.css";
+
+@theme {
+  /* Paleta por defecto: Marcos */
+  --color-black: #0C0C14;
+  --color-plum: #44142C;
+  --color-wine: #642444;
+  --color-on-wine: #FFFFFF;
+  --color-mist: #E4E4EC;
+  --color-white: #FFFFFF;
+  --color-dot: #642444;
+}

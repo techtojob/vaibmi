@@ -1,0 +1,26 @@
+<% content_for(:title) { "Blog · Vaibmi" } %>
+
+<h1 class="mb-10 font-black tracking-tighter leading-[0.95] text-5xl md:text-7xl">Blog<span class="text-dot">.</span></h1>
+
+<% if @posts.any? %>
+  <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <%= render partial: "blog/posts/post", collection: @posts %>
+  </section>
+<% else %>
+  <p class="rounded-3xl p-8 bg-plum text-mist">Todavía no hay entradas publicadas.</p>
+<% end %>
+
+<% if @page > 1 || @has_next_page %>
+  <nav aria-label="Paginación" class="flex items-center justify-between gap-4 pt-12">
+    <div>
+      <% if @page > 1 %>
+        <%= render "shared/button", label: "Anterior", url: blog_posts_path(page: @page - 1) %>
+      <% end %>
+    </div>
+    <div>
+      <% if @has_next_page %>
+        <%= render "shared/button", label: "Siguiente", url: blog_posts_path(page: @page + 1) %>
+      <% end %>
+    </div>
+  </nav>
+<% end %>
