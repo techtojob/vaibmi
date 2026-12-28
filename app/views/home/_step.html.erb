@@ -1,0 +1,6 @@
+<%# locals: (number:, title:, text:, light: false) -%>
+<article class="<%= class_names("rounded-3xl p-6", light ? "bg-mist text-black" : "bg-plum") %>">
+  <span class="font-mono text-xs uppercase tracking-widest"><%= number %></span>
+  <h3 class="my-2.5 font-black tracking-tighter text-2xl leading-none"><%= title %></h3>
+  <p class="<%= class_names("text-base", "text-mist": !light) %>"><%= text %></p>
+</article>
