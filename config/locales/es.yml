@@ -11,4 +11,5 @@ es:
         user:
           attributes:
             password:
+              too_long: "debe tener como máximo %{count} caracteres"
               too_short: "debe tener al menos %{count} caracteres"
