@@ -18,6 +18,7 @@ RSpec.describe "Home page", type: :system do
       expect(page).to have_css("h1", text: /Construyo apps.*y lo cuento\./m)
       expect(page).to have_content("Entradas, vídeo y las métricas de lo que de verdad funciona.")
       expect(page).to have_link("Cómo funciona", href: "#como-funciona")
+      expect(page).to have_css("article", count: 3)
 
       expect(page).to have_css("h2", text: "Cómo funciona.")
       expect(page).to have_content("Escribe")

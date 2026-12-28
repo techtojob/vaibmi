@@ -1,6 +1,6 @@
 class HomeController < ApplicationController
+  layout "public"
+
   def show
-    @featured_post = nil
-    @recent_posts = []
   end
 end

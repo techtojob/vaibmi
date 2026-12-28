@@ -1,24 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  /* Paleta por defecto: Henry */
-  --color-black: #05161A;
-  --color-plum: #072E33;
-  --color-wine: #0C7075;
+  /* Paleta por defecto: Marcos */
+  --color-black: #0C0C14;
+  --color-plum: #44142C;
+  --color-wine: #642444;
   --color-on-wine: #FFFFFF;
-  --color-mist: #6DA5C0;
+  --color-mist: #E4E4EC;
   --color-white: #FFFFFF;
-  --color-dot: #0F969C;
+  --color-dot: #642444;
 }
 
 @layer base {
-  [data-palette="marcos"] {
-    --color-black: #0C0C14;
-    --color-plum: #44142C;
-    --color-wine: #642444;
+  [data-palette="henry"] {
+    --color-black: #05161A;
+    --color-plum: #072E33;
+    --color-wine: #0C7075;
     --color-on-wine: #FFFFFF;
-    --color-mist: #E4E4EC;
-    --color-dot: #642444;
+    --color-mist: #6DA5C0;
+    --color-dot: #0F969C;
   }
 
   [data-palette="lucas"] {
