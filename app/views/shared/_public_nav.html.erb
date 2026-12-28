@@ -7,6 +7,7 @@
 
     <div class="flex items-center gap-2.5">
       <%= render "shared/nav_link", label: "Inicio", url: root_path, active: current_page?(root_path) %>
+      <%= render "shared/nav_link", label: "Blog", url: blog_posts_path, active: controller_path == "blog/posts" %>
 
       <% if user_signed_in? %>
         <%= render "shared/button", label: "Panel", url: admin_root_path, variant: :primary, size: :small %>

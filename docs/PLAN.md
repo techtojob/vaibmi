@@ -27,7 +27,7 @@ Al terminar: la app arranca con `docker compose up`, `/admin` pide sesión y la 
 - [x] `Dockerfile.dev` y `compose.yaml` con `db`, `web`, `css` y `jobs` — 2026-12-10. El `Dockerfile` que genera Rails es el de producción (Kamal); el de desarrollo es `Dockerfile.dev`. Imagen de 905 MB **sin ffmpeg ni Chromium**: entran cuando una fase los use (Chromium con el primer spec de sistema con JavaScript, ffmpeg con `VideoRenderer`). Los tres builds anteriores, con ambos dentro, tumbaron la máquina virtual de Docker por falta de memoria en el equipo (ver «Memoria» en `docs/operations.md`). Solid Queue también en desarrollo, con su propia base (`vaibmi_development_queue`).
 - [x] `bin/tailwindcss-poll` para el contenedor `css` (el watch no funciona en el bind mount de Windows) — 2026-12-10
 - [x] RSpec, FactoryBot, shoulda-matchers, Capybara + Cuprite, WebMock y VCR, con un spec de sistema de humo en verde — 2026-12-11. `spec/support/` configurado (`:rack_test` por defecto y `:cuprite` listo para cuando entre Chromium), `root "home#show"` como base backend de portada y `spec/system/home_spec.rb` (`F1-C4`) en verde.
-- [ ] `config.time_zone = "Europe/Madrid"` e idioma `es` con `rails-i18n`
+- [x] `config.time_zone = "Europe/Madrid"` e idioma `es` con `rails-i18n` — 2026-12-27. Textos propios en `config/locales/es.yml` y `devise.es.yml`; vistas y correo de Devise y páginas de error en español, sin maquetar (`spec/system/localization_spec.rb`).
 - [x] Devise sin `registerable` y `Admin::BaseController` con `authenticate_user!` — F0-C1 (`spec/system/admin_access_spec.rb`) y F0-C2 — 2026-12-14. Devise 5.0.4 con `database_authenticatable`, `rememberable` y `validatable`. `/admin` con `Admin::DashboardController` mínimo y spec que vigila que todo `Admin::*` herede de `Admin::BaseController`. Vistas de Devise sin maquetar.
 - [x] Recuperar la contraseña con `recoverable`, sin revelar qué correos tienen cuenta — F0-C5 (`spec/system/password_recovery_spec.rb`) y F0-C6 — 2026-12-16
 - [x] Roles admin e invitado con Pundit, e invitar, reenviar y quitar invitados desde el panel — F0-C7 a F0-C10 (`spec/system/guest_management_spec.rb`, `spec/requests/guest_permissions_spec.rb`) — 2026-12-16. Vistas sin maquetar.
@@ -40,12 +40,14 @@ Al terminar: la app arranca con `docker compose up`, `/admin` pide sesión y la 
 
 Al terminar: ya se puede escribir y publicar a mano.
 
-- [ ] Resolver las preguntas abiertas de F1 (autoría de los posts, 404 de borradores, slug congelado)
-- [ ] `Post` con estados `draft` / `scheduled` / `published` y sus transiciones (State ligero; registrar en `docs/patterns.md`)
-- [ ] CRUD de posts en `/admin` con previsualización Markdown y resaltado de código — F1-C1
-- [ ] Publicar a mano desde el panel
-- [ ] `/blog` y `/blog/:slug` con el vídeo de YouTube incrustado si lo tiene — F1-C2
-- [ ] Lo no publicado no aparece ni se abre por URL — F1-C3
+- [x] Resolver las preguntas abiertas de F1 (autoría de los posts, 404 de borradores, slug congelado) — 2026-12-26. Autoría opcional `user_id` con `on_delete: :nullify`, 404 para borradores/programados por URL y slug congelado al publicar.
+- [x] `Post` con estados `draft` / `scheduled` / `published` y sus transiciones (State ligero; registrar en `docs/patterns.md`) — 2026-12-26.
+- [x] CRUD de posts en `/admin` con previsualización Markdown y resaltado de código — F1-C1 — 2026-12-26 (`spec/system/admin_posts_spec.rb`, `commonmarker`).
+- [x] Publicar a mano desde el panel — 2026-12-26 (`Admin::PublicationsController`).
+- [x] `/blog` y `/blog/:slug` con las entradas publicadas, sin vídeo todavía — 2026-12-26 (`spec/system/blog_spec.rb`).
+- [ ] El vídeo de YouTube incrustado en `/blog/:slug`, cuando exista `Video` — F1-C2
+- [x] Un invitado solo edita, publica y borra sus entradas; el admin, todas — F1-C5 — 2026-12-28 (`spec/requests/admin_posts_spec.rb`, `spec/system/admin_posts_spec.rb`).
+- [x] Lo no publicado no aparece ni se abre por URL — F1-C3 — 2026-12-26 (`spec/requests/blog_posts_spec.rb`, `spec/system/blog_spec.rb`).
 
 ## Fase 2 · F2 · Programación y calendario
 

@@ -1,0 +1,26 @@
+# Solo los módulos de Devise que usa User (ver docs/permissions.md).
+es:
+  devise:
+    failure:
+      already_authenticated: "Ya has entrado."
+      inactive: "Tu cuenta no está activa."
+      invalid: "El correo o la contraseña no son correctos."
+      not_found_in_database: "El correo o la contraseña no son correctos."
+      unauthenticated: "Tienes que entrar para continuar."
+    mailer:
+      reset_password_instructions:
+        subject: "Cambia tu contraseña de Vaibmi"
+    passwords:
+      no_token: "A esa página solo se llega desde el correo para cambiar la contraseña. Si vienes de él, comprueba que has copiado el enlace entero."
+      send_instructions: "En unos minutos recibirás un correo con un enlace para cambiar la contraseña."
+      send_paranoid_instructions: "Si el correo tiene cuenta, en unos minutos recibirás un enlace para cambiar la contraseña."
+      updated: "Contraseña cambiada. Ya has entrado."
+      updated_not_active: "Contraseña cambiada."
+    sessions:
+      signed_in: "Has entrado."
+      signed_out: "Has salido."
+      already_signed_out: "Has salido."
+  errors:
+    messages:
+      expired: "ha caducado, pide otro"
+      not_found: "no se ha encontrado"

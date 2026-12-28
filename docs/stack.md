@@ -8,6 +8,7 @@ Lo que trae Rails 8 por defecto más siete piezas externas: PostgreSQL, Devise, 
 - Rails 8.1 (la 8.2 aún está en edge)
 - PostgreSQL 17
 - Solid Queue (jobs y tareas recurrentes en `config/recurring.yml`), Solid Cache y Solid Cable. **Sin Redis**
+- `rails-i18n`: los textos de Rails en español (errores de validación, fechas y números). La app solo tiene el idioma `es`
 
 ## Frontend
 
