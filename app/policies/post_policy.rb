@@ -3,8 +3,12 @@ class PostPolicy < ApplicationPolicy
   def show? = true
   def new? = true
   def create? = true
-  def edit? = true
-  def update? = true
-  def destroy? = true
-  def publish? = true
+  def edit? = manage?
+  def update? = manage?
+  def destroy? = manage?
+  def publish? = manage?
+
+  private
+
+  def manage? = user.admin? || record.user_id == user.id
 end

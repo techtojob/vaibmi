@@ -14,8 +14,8 @@
 
 | Qué | Dónde | Ejemplos |
 |---|---|---|
-| Panel del autor | `app/controllers/admin/` | `Admin::PostsController`, `Admin::VideosController`, `Admin::ClipsController` |
-| Blog público | `app/controllers/` (fuera de `admin/`) | `BlogController` (`/blog`, `/blog/:slug`) |
+| Panel del autor | `app/controllers/admin/` | `Admin::PostsController`, `Admin::PublicationsController`, `Admin::VideosController`, `Admin::ClipsController` |
+| Blog público | `app/controllers/blog/` | `Blog::PostsController` (`/blog`, `/blog/:slug`) |
 | Dominio y transiciones | `app/models/` | `Post#publish!`, `Video#mark_ready!`, `Distribution#mark_published!` |
 | Value Objects | `app/models/` | `TimeRange` |
 | Efectos secundarios | `app/jobs/` | `PublishDuePostsJob`, `RenderVideoJob`, `UploadVideoJob`, `PurgeVideoFilesJob`, `SyncMetricsJob` |

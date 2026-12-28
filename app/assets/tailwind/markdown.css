@@ -1,0 +1,34 @@
+/* El HTML que sale de MarkdownRenderer no lleva clases de Tailwind: se le da
+   estilo aquí, por etiqueta. Solo colores de la paleta. */
+@layer components {
+  .markdown {
+    @apply space-y-6 text-base leading-relaxed text-white;
+
+    h1 { @apply mt-10 font-black tracking-tighter text-3xl md:text-4xl; }
+    h2 { @apply mt-10 font-black tracking-tighter text-2xl md:text-3xl; }
+    h3 { @apply mt-8 font-bold text-xl; }
+    h4, h5, h6 { @apply mt-6 font-bold text-lg; }
+
+    a { @apply rounded bg-wine px-1.5 text-on-wine; }
+
+    ul { @apply list-disc space-y-2 pl-6; }
+    ol { @apply list-decimal space-y-2 pl-6; }
+
+    blockquote { @apply space-y-3 rounded-3xl bg-plum px-6 py-4 italic text-mist; }
+    hr { @apply h-1 rounded-full border-0 bg-plum; }
+    img { @apply rounded-3xl; }
+
+    table { @apply block overflow-x-auto text-left; }
+    th { @apply bg-plum px-4 py-2 font-bold; }
+    td { @apply px-4 py-2; }
+
+    code { @apply rounded bg-plum px-1.5 font-mono text-sm; }
+    pre { @apply overflow-x-auto rounded-3xl bg-plum p-6; }
+    pre code { @apply bg-transparent p-0; }
+
+    /* Clases que pone el resaltado de commonmarker */
+    pre .keyword, pre .storage { @apply font-bold; }
+    pre .string { @apply text-white/80; }
+    pre .comment { @apply italic text-white/60; }
+  }
+}

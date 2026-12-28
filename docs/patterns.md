@@ -10,8 +10,8 @@ Cada patrón tiene su ficha. Mientras solo existe en la especificación, su esta
 
 Los seis de la especificación, más los que han entrado después. Cada uno espera a la tarea donde aparece su problema; no se introduce antes.
 
-### Policy · `ApplicationPolicy`, `DashboardPolicy`, `UserPolicy`
-- **Estado:** aplicado el 2026-12-16, en `app/policies/` con Pundit.
+### Policy · `ApplicationPolicy`, `DashboardPolicy`, `UserPolicy`, `PostPolicy`
+- **Estado:** aplicado el 2026-12-16, en `app/policies/` con Pundit. `PostPolicy`, el 2026-12-28: es la primera que mira de quién es el registro, no solo el rol.
 - **Problema:** admin e invitado no pueden hacer lo mismo, y preguntar por el rol en cada controlador y vista acaba dejando un hueco.
 - **Regla:** nadie pregunta `admin?` fuera de una política. Cada política declara solo las acciones que se usan; una sin declarar falla con `NoMethodError`.
 - **Alternativa descartada:** `rolify`, pensado para roles dinámicos.

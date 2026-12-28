@@ -1,10 +1,10 @@
 module Admin
   class PostsController < BaseController
-    before_action :set_post, only: %i[ show edit update destroy publish ]
+    before_action :set_post, only: %i[ show edit update destroy ]
 
     def index
       authorize Post
-      @posts = Post.includes(:user).order(created_at: :desc)
+      @posts = Post.order(created_at: :desc)
     end
 
     def show
@@ -21,9 +21,9 @@ module Admin
       authorize @post
 
       if @post.save
-        redirect_to admin_post_path(@post), notice: "Entrada creada."
+        redirect_to admin_post_path(@post), notice: "Entrada creada.", status: :see_other
       else
-        render :new, status: :unprocessable_entity
+        render :new, status: :unprocessable_content
       end
     end
 
@@ -35,9 +35,9 @@ module Admin
       authorize @post
 
       if @post.update(post_params)
-        redirect_to admin_post_path(@post), notice: "Entrada actualizada."
+        redirect_to admin_post_path(@post), notice: "Entrada actualizada.", status: :see_other
       else
-        render :edit, status: :unprocessable_entity
+        render :edit, status: :unprocessable_content
       end
     end
 
@@ -47,22 +47,14 @@ module Admin
       redirect_to admin_posts_path, notice: "Entrada eliminada.", status: :see_other
     end
 
-    def publish
-      authorize @post
-      @post.publish!
-      redirect_to admin_post_path(@post), notice: "Entrada publicada."
-    rescue Post::InvalidTransitionError => e
-      redirect_to admin_post_path(@post), alert: e.message
-    end
-
     private
 
     def set_post
-      @post = Post.find_by!(slug: params[:id])
+      @post = Post.find(params.expect(:id))
     end
 
     def post_params
-      params.require(:post).permit(:title, :slug, :intro, :body)
+      params.expect(post: [ :title, :slug, :intro, :body ])
     end
   end
 end

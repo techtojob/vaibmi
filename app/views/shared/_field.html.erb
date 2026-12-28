@@ -1,0 +1,7 @@
+<%# locals: (form:, attribute:, label:, as: :text_field, classes: nil, **options) -%>
+<div>
+  <%= form.label attribute, label, class: "block font-mono text-xs uppercase tracking-widest text-mist mb-2" %>
+  <%= form.public_send as, attribute,
+        class: class_names("w-full px-5 py-3 text-base bg-mist text-black disabled:opacity-50", as == :text_area ? "rounded-3xl" : "rounded-full", classes),
+        **options %>
+</div>

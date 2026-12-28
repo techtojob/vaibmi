@@ -1,0 +1,10 @@
+<%# locals: (post:) -%>
+<article class="rounded-3xl p-6 bg-plum hover:brightness-125">
+  <%= link_to blog_post_path(post.slug), class: "block h-full rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" do %>
+    <p class="font-mono text-xs uppercase tracking-widest text-mist mb-3"><%= l post.published_at.to_date %></p>
+    <h2 class="font-black tracking-tight text-xl leading-tight mb-3"><%= post.title %></h2>
+    <% if post.intro.present? %>
+      <p class="text-sm leading-relaxed text-mist"><%= post.intro %></p>
+    <% end %>
+  <% end %>
+</article>

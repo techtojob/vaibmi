@@ -5,9 +5,7 @@ Rails.application.routes.draw do
   namespace :admin do
     root "dashboard#show"
     resources :posts do
-      member do
-        post :publish
-      end
+      resource :publication, only: :create
     end
     resources :guests, only: %i[ index create destroy ] do
       resource :invitation, only: :create
@@ -16,8 +14,9 @@ Rails.application.routes.draw do
 
   resource :invitation, only: %i[ edit update ]
 
-  get "blog", to: "blog/posts#index", as: :blog_posts
-  get "blog/:slug", to: "blog/posts#show", as: :blog_post
+  scope module: :blog, as: :blog do
+    resources :posts, path: "blog", param: :slug, only: %i[ index show ]
+  end
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
   # Can be used by load balancers and uptime monitors to verify that the app is live.

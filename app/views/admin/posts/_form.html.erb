@@ -1,28 +1,14 @@
+<%# locals: (post:, submit_label:) -%>
 <%= form_with model: [ :admin, post ], class: "space-y-6 rounded-3xl p-8 bg-plum" do |form| %>
   <%= render "shared/errors", record: post %>
 
-  <div>
-    <%= form.label :title, "Título", class: "block font-mono text-xs uppercase tracking-widest text-mist mb-2" %>
-    <%= form.text_field :title, class: "w-full rounded-full px-5 py-3 text-base bg-mist text-black" %>
-  </div>
-
-  <div>
-    <%= form.label :slug, "Slug (opcional; se genera del título)", class: "block font-mono text-xs uppercase tracking-widest text-mist mb-2" %>
-    <%= form.text_field :slug, disabled: post.published?, class: "w-full rounded-full px-5 py-3 text-base bg-mist text-black disabled:opacity-50" %>
-  </div>
-
-  <div>
-    <%= form.label :intro, "Introducción", class: "block font-mono text-xs uppercase tracking-widest text-mist mb-2" %>
-    <%= form.text_area :intro, rows: 3, class: "w-full rounded-3xl px-5 py-4 text-base bg-mist text-black" %>
-  </div>
-
-  <div>
-    <%= form.label :body, "Contenido (Markdown)", class: "block font-mono text-xs uppercase tracking-widest text-mist mb-2" %>
-    <%= form.text_area :body, rows: 12, class: "w-full rounded-3xl px-5 py-4 text-base font-mono bg-mist text-black" %>
-  </div>
+  <%= render "shared/field", form:, attribute: :title, label: "Título" %>
+  <%= render "shared/field", form:, attribute: :slug, label: "Slug (opcional; se genera del título)", disabled: post.published? %>
+  <%= render "shared/field", form:, attribute: :intro, label: "Introducción", as: :text_area, rows: 3 %>
+  <%= render "shared/field", form:, attribute: :body, label: "Contenido (Markdown)", as: :text_area, rows: 12, classes: "font-mono" %>
 
   <div class="flex flex-wrap items-center gap-3 pt-2">
-    <%= form.submit submit_label, class: "rounded-full px-6 py-3 text-sm font-bold bg-wine text-white hover:brightness-125 cursor-pointer" %>
-    <%= link_to "Cancelar", admin_posts_path, class: "rounded-full px-5 py-3 text-sm font-bold bg-black text-white hover:brightness-125" %>
+    <%= form.submit submit_label, class: button_classes(variant: :primary) %>
+    <%= render "shared/button", label: "Cancelar", url: admin_posts_path, variant: :dark %>
   </div>
 <% end %>

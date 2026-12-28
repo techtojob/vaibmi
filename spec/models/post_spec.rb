@@ -29,12 +29,6 @@ RSpec.describe Post, type: :model do
     expect(post.slug).to eq("mi-entrada-2026")
   end
 
-  it "usa el slug en to_param" do
-    post = build(:post, slug: "mi-post")
-
-    expect(post.to_param).to eq("mi-post")
-  end
-
   it "rechaza un estado desconocido, también en la base de datos" do
     post.status = "archived"
     expect(post).not_to be_valid

@@ -1,0 +1,17 @@
+<%# locals: (post:, eyebrow:) -%>
+<%# Lo usan el blog y la previsualización del panel: lo que se previsualiza es lo que se publica. -%>
+<article class="max-w-3xl">
+  <header class="mb-10">
+    <p class="font-mono text-xs uppercase tracking-widest text-mist mb-4"><%= eyebrow %></p>
+    <h1 class="font-black tracking-tighter leading-[0.95] text-4xl md:text-6xl">
+      <%= post.title %><span class="text-dot">.</span>
+    </h1>
+    <% if post.intro.present? %>
+      <p class="text-lg leading-relaxed text-mist mt-6"><%= post.intro %></p>
+    <% end %>
+  </header>
+
+  <div class="markdown">
+    <%= MarkdownRenderer.render(post.body) %>
+  </div>
+</article>

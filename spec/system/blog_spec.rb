@@ -13,13 +13,19 @@ RSpec.describe "Blog público", type: :system do
 
     visit blog_posts_path
 
-    expect(page).to have_content("Blog")
+    within("nav[aria-label='Principal']") do
+      expect(page).to have_link("Inicio", href: root_path)
+      expect(page).to have_css("a[aria-current='page']", text: "Blog")
+      expect(page).to have_link("Entrar", href: new_user_session_path)
+    end
+    expect(page).to have_css("h1", text: "Blog")
     expect(page).to have_content("Cómo monté Vaibmi")
     expect(page).to have_content("Historia técnica del devlog.")
+    expect(page).to have_content(I18n.l(published.published_at.to_date))
 
     click_link "Cómo monté Vaibmi"
 
-    expect(page).to have_current_path(blog_post_path(published))
+    expect(page).to have_current_path(blog_post_path(published.slug))
     expect(page).to have_css("h1", text: "Cómo monté Vaibmi")
     expect(page).to have_css("h2", text: "Arquitectura")
     expect(page).to have_css("pre code", text: "Post.published_ordered")

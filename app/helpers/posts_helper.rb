@@ -7,7 +7,7 @@ module PostsHelper
 
   STATUS_CLASSES = {
     "draft" => "bg-plum text-white",
-    "scheduled" => "bg-wine text-white",
+    "scheduled" => "bg-wine text-on-wine",
     "published" => "bg-mist text-black"
   }.freeze
 

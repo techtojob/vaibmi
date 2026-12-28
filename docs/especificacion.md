@@ -147,6 +147,7 @@ Leer el blog no necesita cuenta. Preguntas abiertas: ¿quién conecta YouTube y 
 - **C2.** Dado un post publicado, cuando un visitante abre `/blog/:slug`, entonces lo ve con su vídeo de YouTube incrustado si lo tiene.
 - **C3.** Los borradores y los programados no aparecen en el listado público ni se pueden abrir por URL.
 - **C4.** Cuando un visitante abre la página de inicio (`/`), entonces ve la portada pública de Vaibmi.
+- **C5.** Dado que soy invitado, entonces en el panel veo todas las entradas, pero solo puedo editar, publicar y borrar las mías. Un admin puede con todas, también con las que se han quedado sin autor.
 
 Decisiones cerradas de F1:
 - **Autoría:** cada post guarda `user_id` opcional (`on_delete: :nullify`). Si se quita a un invitado (`F0-C9`), sus entradas publicadas se conservan con autor nulo.

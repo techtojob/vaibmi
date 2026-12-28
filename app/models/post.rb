@@ -24,10 +24,6 @@ class Post < ApplicationRecord
     update!(status: :published, published_at: Time.current)
   end
 
-  def to_param
-    slug
-  end
-
   private
 
   def assign_default_slug
