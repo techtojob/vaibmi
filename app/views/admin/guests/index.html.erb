@@ -1,27 +1,28 @@
-<section>
-  <h1>Invitados</h1>
+<h1 class="mb-10 font-black tracking-tighter text-4xl md:text-5xl">Invitados<span class="text-dot">.</span></h1>
+
+<%= form_with model: @guest, url: admin_guests_path, method: :post, class: "mb-10 max-w-lg space-y-6 rounded-3xl p-6 bg-plum" do |form| %>
   <%= render "shared/errors", record: @guest %>
+  <%= render "shared/field", form:, attribute: :email, label: "Correo", as: :email_field, placeholder: "persona@ejemplo.com" %>
+  <%= form.submit "Invitar", class: button_classes(variant: :primary) %>
+<% end %>
 
-  <%= form_with model: @guest, url: admin_guests_path, method: :post do |form| %>
-    <%= form.label :email, "Correo" %>
-    <%= form.email_field :email %>
-    <%= form.submit "Invitar" %>
-  <% end %>
-
-  <% if @guests.empty? %>
-    <p>No hay invitados.</p>
-  <% else %>
-    <ul>
-      <% @guests.each do |guest| %>
-        <li>
-          <%= guest.email %><%= " (pendiente)" if guest.invitation_pending? %>
-          <% if guest.invitation_pending? %>
-            <%= button_to "Reenviar", admin_guest_invitation_path(guest) %>
-          <% end %>
-          <%= button_to "Quitar", admin_guest_path(guest), method: :delete,
-                form: { data: { turbo_confirm: "¿Quitar a #{guest.email}? Perderá el acceso." } } %>
-        </li>
-      <% end %>
-    </ul>
-  <% end %>
-</section>
+<% if @guests.empty? %>
+  <p class="max-w-2xl rounded-3xl p-6 bg-plum text-mist">No hay invitados.</p>
+<% else %>
+  <ul class="max-w-2xl space-y-2">
+    <% @guests.each do |guest| %>
+      <li class="flex flex-wrap items-center gap-3 rounded-3xl px-5 py-3 bg-plum sm:rounded-full">
+        <span class="min-w-0 flex-1 truncate font-bold"><%= guest.email %></span>
+        <% if guest.invitation_pending? %>
+          <span class="rounded-full px-3 py-1 font-mono text-xs uppercase tracking-widest bg-wine text-on-wine">Pendiente</span>
+          <%= button_to "Reenviar", admin_guest_invitation_path(guest), class: button_classes(variant: :dark, size: :small) %>
+        <% else %>
+          <span class="rounded-full px-3 py-1 font-mono text-xs uppercase tracking-widest bg-mist text-black">Activa</span>
+        <% end %>
+        <%= button_to "Quitar", admin_guest_path(guest), method: :delete,
+              class: button_classes(variant: :dark, size: :small),
+              form: { data: { turbo_confirm: "¿Quitar a #{guest.email}? Perderá el acceso." } } %>
+      </li>
+    <% end %>
+  </ul>
+<% end %>

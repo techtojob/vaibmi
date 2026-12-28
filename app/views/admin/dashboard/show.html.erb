@@ -1,9 +1,33 @@
-<section>
-  <h1>Panel</h1>
-  <% if policy(Post).index? %>
-    <%= link_to "Entradas", admin_posts_path %>
-  <% end %>
-  <% if policy(User).index? %>
-    <%= link_to "Invitados", admin_guests_path %>
+<p class="font-mono text-xs uppercase tracking-widest text-mist">Hola, <%= current_user.email %></p>
+<h1 class="mt-2 mb-10 font-black tracking-tighter text-4xl md:text-5xl">Panel<span class="text-dot">.</span></h1>
+
+<section aria-labelledby="recientes">
+  <div class="mb-4 flex flex-wrap items-center justify-between gap-4">
+    <h2 id="recientes" class="font-mono text-xs uppercase tracking-widest text-mist">Entradas recientes</h2>
+    <% if @recent_posts.any? %>
+      <%= render "shared/button", label: "Ver todas", url: admin_posts_path, size: :small %>
+    <% end %>
+  </div>
+
+  <% if @recent_posts.any? %>
+    <ul class="space-y-2">
+      <% @recent_posts.each do |post| %>
+        <li class="grid grid-cols-2 items-center gap-3 rounded-3xl px-5 py-3 bg-plum md:grid-cols-[1fr_8rem_8rem_6rem] md:rounded-full">
+          <span class="col-span-2 min-w-0 truncate font-bold md:col-span-1"><%= post.title %></span>
+          <span><%= render "admin/posts/status", post: %></span>
+          <span class="text-mist"><%= post_date(post) %></span>
+          <span class="md:text-right">
+            <% if policy(post).edit? %>
+              <%= render "shared/button", label: "Editar", url: edit_admin_post_path(post), variant: :dark, size: :small %>
+            <% end %>
+          </span>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <div class="flex flex-wrap items-center justify-between gap-4 rounded-3xl p-6 bg-plum">
+      <p class="text-mist">Todavía no hay entradas.</p>
+      <%= render "shared/button", label: "Nueva entrada", url: new_admin_post_path, variant: :primary %>
+    </div>
   <% end %>
 </section>

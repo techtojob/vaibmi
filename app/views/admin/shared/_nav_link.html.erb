@@ -1,0 +1,2 @@
+<%# locals: (label:, url:, active:) -%>
+<%= link_to label, url, class: admin_nav_link_classes(active:), aria: { current: ("page" if active) } %>
