@@ -14,9 +14,9 @@ RSpec.describe "Seeds", type: :system do
     seed("development")
 
     visit new_user_session_path
-    fill_in "Email", with: email
-    fill_in "Password", with: password
-    click_button "Log in"
+    fill_in "Correo", with: email
+    fill_in "Contraseña", with: password
+    click_button "Entrar"
     visit admin_guests_path
 
     expect(page).to have_current_path(admin_guests_path)

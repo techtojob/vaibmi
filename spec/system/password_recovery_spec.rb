@@ -7,22 +7,22 @@ RSpec.describe "Password recovery", type: :system do
 
   def request_recovery(email)
     visit new_user_password_path
-    fill_in "Email", with: email
-    click_button "Send me password reset instructions"
+    fill_in "Correo", with: email
+    click_button "Enviar el enlace"
   end
 
   def choose_password(link, password, confirmation: password)
     visit link
-    fill_in "New password", with: password
-    fill_in "Confirm new password", with: confirmation
-    click_button "Change my password"
+    fill_in "Contraseña nueva", with: password
+    fill_in "Repite la contraseña nueva", with: confirmation
+    click_button "Cambiar la contraseña"
   end
 
   def log_in(password)
     visit new_user_session_path
-    fill_in "Email", with: user.email
-    fill_in "Password", with: password
-    click_button "Log in"
+    fill_in "Correo", with: user.email
+    fill_in "Contraseña", with: password
+    click_button "Entrar"
   end
 
   it "F0-C5: el enlace del correo permite elegir otra contraseña y entrar" do
@@ -84,7 +84,7 @@ RSpec.describe "Password recovery", type: :system do
       choose_password(emailed_link, new_password)
     end
 
-    expect(page).to have_content("Reset password token has expired")
+    expect(page).to have_content("El enlace ha caducado")
     expect(user.reload).to be_valid_password(old_password)
   end
 
@@ -95,7 +95,7 @@ RSpec.describe "Password recovery", type: :system do
 
     choose_password(link, "contrasena-intrusa-789")
 
-    expect(page).to have_content("Reset password token is invalid")
+    expect(page).to have_content("El enlace no es válido")
     expect(user.reload).to be_valid_password(new_password)
   end
 
@@ -106,7 +106,7 @@ RSpec.describe "Password recovery", type: :system do
 
     choose_password(first_link, new_password)
 
-    expect(page).to have_content("Reset password token is invalid")
+    expect(page).to have_content("El enlace no es válido")
     expect(user.reload).to be_valid_password(old_password)
   end
 
@@ -115,7 +115,7 @@ RSpec.describe "Password recovery", type: :system do
 
     choose_password(edit_user_password_path(reset_password_token: "inventado"), new_password)
 
-    expect(page).to have_content("Reset password token is invalid")
+    expect(page).to have_content("El enlace no es válido")
     expect(user.reload).to be_valid_password(old_password)
   end
 
@@ -130,7 +130,7 @@ RSpec.describe "Password recovery", type: :system do
     link = emailed_link
 
     choose_password(link, "a" * 11)
-    expect(page).to have_content("Password is too short")
+    expect(page).to have_content("La contraseña debe tener al menos 12 caracteres")
 
     choose_password(link, "a" * 12)
     expect(user.reload).to be_valid_password("a" * 12)
@@ -141,7 +141,7 @@ RSpec.describe "Password recovery", type: :system do
 
     choose_password(emailed_link, new_password, confirmation: "otra-distinta-000")
 
-    expect(page).to have_content("Password confirmation doesn't match Password")
+    expect(page).to have_content("La confirmación no coincide")
     expect(user.reload).to be_valid_password(old_password)
   end
 

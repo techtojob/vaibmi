@@ -1,0 +1,15 @@
+es:
+  activerecord:
+    attributes:
+      user:
+        email: "El correo"
+        password: "La contraseña"
+        password_confirmation: "La confirmación"
+        reset_password_token: "El enlace"
+    errors:
+      models:
+        user:
+          attributes:
+            password:
+              too_long: "debe tener como máximo %{count} caracteres"
+              too_short: "debe tener al menos %{count} caracteres"
