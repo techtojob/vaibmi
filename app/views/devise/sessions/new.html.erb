@@ -10,8 +10,8 @@
       <%= form.label :remember_me, "Recordarme" %>
     </div>
 
-    <%= form.submit "Entrar", class: auth_submit_classes %>
+    <%= form.submit "Entrar", class: "#{button_classes(variant: :primary)} w-full" %>
   <% end %>
 
-  <p><%= link_to "¿Has olvidado la contraseña?", new_password_path(resource_name), class: auth_link_classes %></p>
+  <%= render "shared/auth_link", label: "¿Has olvidado la contraseña?", url: new_password_path(resource_name) %>
 <% end %>

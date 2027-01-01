@@ -7,6 +7,6 @@
           autocomplete: "new-password" %>
     <%= render "shared/field", form:, attribute: :password_confirmation, label: "Repite la contraseña",
           as: :password_field, on_light: true, autocomplete: "new-password" %>
-    <%= form.submit "Entrar", class: auth_submit_classes %>
+    <%= form.submit "Entrar", class: "#{button_classes(variant: :primary)} w-full" %>
   <% end %>
 <% end %>

@@ -4,8 +4,8 @@
   <%= form_with model: resource, scope: resource_name, url: password_path(resource_name), method: :post, class: "space-y-5" do |form| %>
     <%= render "shared/field", form:, attribute: :email, label: "Correo", as: :email_field, on_light: true,
           autofocus: true, autocomplete: "email" %>
-    <%= form.submit "Enviar el enlace", class: auth_submit_classes %>
+    <%= form.submit "Enviar el enlace", class: "#{button_classes(variant: :primary)} w-full" %>
   <% end %>
 
-  <p><%= link_to "Entrar", new_session_path(resource_name), class: auth_link_classes %></p>
+  <%= render "shared/auth_link", label: "Entrar", url: new_session_path(resource_name) %>
 <% end %>

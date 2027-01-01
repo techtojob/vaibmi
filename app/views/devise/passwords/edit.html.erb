@@ -10,8 +10,8 @@
     </div>
     <%= render "shared/field", form:, attribute: :password_confirmation, label: "Repite la contraseña nueva",
           as: :password_field, on_light: true, autocomplete: "new-password" %>
-    <%= form.submit "Cambiar la contraseña", class: auth_submit_classes %>
+    <%= form.submit "Cambiar la contraseña", class: "#{button_classes(variant: :primary)} w-full" %>
   <% end %>
 
-  <p><%= link_to "Entrar", new_session_path(resource_name), class: auth_link_classes %></p>
+  <%= render "shared/auth_link", label: "Entrar", url: new_session_path(resource_name) %>
 <% end %>

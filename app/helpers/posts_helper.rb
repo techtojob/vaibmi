@@ -21,7 +21,7 @@ module PostsHelper
 
   # Cuándo se publicó o cuándo se publicará; un borrador no tiene fecha.
   def post_date(post)
-    time, format = post.published? ? [ post.published_at, "%-d %b" ] : [ post.publish_at, "%-d %b %H:%M" ]
-    time ? l(time, format:) : "—"
+    time = post.published_at || post.publish_at
+    time ? l(time, format: :post) : "—"
   end
 end

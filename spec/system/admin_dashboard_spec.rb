@@ -29,6 +29,19 @@ RSpec.describe "Panel de /admin", type: :system do
       end
     end
 
+    it "enseña cuándo se publicó o se publicará cada una; un borrador no tiene fecha" do
+      create(:post, :published, title: "Una publicada", published_at: Time.zone.local(2026, 12, 5, 9, 30))
+      create(:post, :scheduled, title: "Una programada", publish_at: Time.zone.local(2027, 3, 7, 18, 0))
+      create(:post, :draft, title: "Un borrador")
+
+      sign_in admin
+      visit admin_root_path
+
+      expect(page).to have_css("li", text: "Una publicada Publicada 5 dic 09:30")
+      expect(page).to have_css("li", text: "Una programada Programada 7 mar 18:00")
+      expect(page).to have_css("li", text: "Un borrador Borrador —")
+    end
+
     it "un invitado solo puede editar las suyas" do
       guest = create(:user)
       create(:post, title: "Entrada mía", user: guest)
@@ -47,6 +60,7 @@ RSpec.describe "Panel de /admin", type: :system do
 
       expect(page).to have_content("Todavía no hay entradas.")
       expect(page).to have_link("Nueva entrada", href: new_admin_post_path)
+      expect(page).to have_link("Ver todas", href: admin_posts_path)
     end
   end
 

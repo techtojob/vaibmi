@@ -1,0 +1,11 @@
+<%# locals: (post:) -%>
+<li class="grid grid-cols-2 items-center gap-3 rounded-3xl px-5 py-3 bg-plum md:grid-cols-[1fr_8rem_8rem_6rem] md:rounded-full">
+  <span class="col-span-2 min-w-0 truncate font-bold md:col-span-1"><%= post.title %></span>
+  <span><%= render "admin/posts/status", post: %></span>
+  <span class="text-mist"><%= post_date(post) %></span>
+  <span class="md:text-right">
+    <% if policy(post).edit? %>
+      <%= render "shared/button", label: "Editar", url: edit_admin_post_path(post), variant: :dark, size: :small %>
+    <% end %>
+  </span>
+</li>

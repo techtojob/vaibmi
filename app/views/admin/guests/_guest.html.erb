@@ -1,0 +1,13 @@
+<%# locals: (guest:) -%>
+<li class="flex flex-wrap items-center gap-3 rounded-3xl px-5 py-3 bg-plum sm:rounded-full">
+  <span class="min-w-0 flex-1 truncate font-bold"><%= guest.email %></span>
+  <% if guest.invitation_pending? %>
+    <span class="rounded-full px-3 py-1 font-mono text-xs uppercase tracking-widest bg-wine text-on-wine">Pendiente</span>
+    <%= button_to "Reenviar", admin_guest_invitation_path(guest), class: button_classes(variant: :dark, size: :small) %>
+  <% else %>
+    <span class="rounded-full px-3 py-1 font-mono text-xs uppercase tracking-widest bg-mist text-black">Activa</span>
+  <% end %>
+  <%= button_to "Quitar", admin_guest_path(guest), method: :delete,
+        class: button_classes(variant: :dark, size: :small),
+        form: { data: { turbo_confirm: "¿Quitar a #{guest.email}? Perderá el acceso." } } %>
+</li>
