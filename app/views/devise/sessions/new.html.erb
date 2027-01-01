@@ -1,15 +1,17 @@
-<section>
-  <h1>Entrar</h1>
+<%= render layout: "shared/auth", locals: { title: "Entrar al panel", note: "Solo por invitación" } do %>
+  <%= form_with model: resource, scope: resource_name, url: session_path(resource_name), class: "space-y-5" do |form| %>
+    <%= render "shared/field", form:, attribute: :email, label: "Correo", as: :email_field, on_light: true,
+          autofocus: true, autocomplete: "email" %>
+    <%= render "shared/field", form:, attribute: :password, label: "Contraseña", as: :password_field, on_light: true,
+          autocomplete: "current-password" %>
 
-  <%= form_with model: resource, scope: resource_name, url: session_path(resource_name) do |form| %>
-    <%= form.label :email, "Correo" %>
-    <%= form.email_field :email, autofocus: true, autocomplete: "email" %>
-    <%= form.label :password, "Contraseña" %>
-    <%= form.password_field :password, autocomplete: "current-password" %>
-    <%= form.check_box :remember_me %>
-    <%= form.label :remember_me, "Recordarme" %>
-    <%= form.submit "Entrar" %>
+    <div class="flex items-center gap-3">
+      <%= form.check_box :remember_me, class: "size-5 accent-wine" %>
+      <%= form.label :remember_me, "Recordarme" %>
+    </div>
+
+    <%= form.submit "Entrar", class: "#{button_classes(variant: :primary)} w-full" %>
   <% end %>
 
-  <%= link_to "¿Has olvidado la contraseña?", new_password_path(resource_name) %>
-</section>
+  <%= render "shared/auth_link", label: "¿Has olvidado la contraseña?", url: new_password_path(resource_name) %>
+<% end %>

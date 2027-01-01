@@ -1,10 +1,7 @@
 <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
   <h1 class="font-black tracking-tighter text-4xl md:text-5xl">Entradas<span class="text-dot">.</span></h1>
 
-  <div class="flex items-center gap-3">
-    <%= render "shared/button", label: "Panel", url: admin_root_path %>
-    <%= render "shared/button", label: "Nueva entrada", url: new_admin_post_path, variant: :primary %>
-  </div>
+  <%= render "shared/button", label: "Nueva entrada", url: new_admin_post_path, variant: :primary %>
 </div>
 
 <% if @posts.any? %>

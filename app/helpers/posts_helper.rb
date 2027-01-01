@@ -18,4 +18,10 @@ module PostsHelper
   def post_status_classes(post)
     STATUS_CLASSES.fetch(post.status)
   end
+
+  # Cuándo se publicó o cuándo se publicará; un borrador no tiene fecha.
+  def post_date(post)
+    time = post.published_at || post.publish_at
+    time ? l(time, format: :post) : "—"
+  end
 end

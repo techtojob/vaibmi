@@ -25,7 +25,7 @@ RSpec.describe "Guest management", type: :system do
 
   it "F0-C7: el admin invita, el invitado elige contraseña y entra al panel" do
     invite("nueva@vaibmi.test")
-    expect(page).to have_content("nueva@vaibmi.test (pendiente)")
+    expect(page).to have_css("li", text: "nueva@vaibmi.test Pendiente")
     expect(emails.last).to have_attributes(to: [ "nueva@vaibmi.test" ], from: [ "no-reply@vaibmi.com" ])
 
     using_session(:guest) do
@@ -34,8 +34,8 @@ RSpec.describe "Guest management", type: :system do
     end
 
     visit admin_guests_path
-    expect(page).to have_content("nueva@vaibmi.test")
-    expect(page).not_to have_content("(pendiente)")
+    expect(page).to have_css("li", text: "nueva@vaibmi.test Activa")
+    expect(page).not_to have_content("Pendiente")
     expect(User.find_by!(email: "nueva@vaibmi.test")).to be_guest
   end
 

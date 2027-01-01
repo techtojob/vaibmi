@@ -1,0 +1,24 @@
+<aside class="px-4 py-6 md:w-60 md:shrink-0 md:min-h-screen">
+  <%= link_to admin_root_path,
+        class: "inline-flex items-center min-h-11 px-3 font-black tracking-tighter text-2xl rounded-full " \
+               "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" do %>
+    vaibmi<span class="text-dot">.</span>
+  <% end %>
+
+  <nav aria-label="Panel" class="mt-4 flex flex-wrap gap-1 md:flex-col">
+    <%= render "admin/shared/nav_link", label: "Panel", url: admin_root_path, active: controller_path == "admin/dashboard" %>
+    <% if policy(Post).index? %>
+      <%= render "admin/shared/nav_link", label: "Entradas", url: admin_posts_path, active: controller_path == "admin/posts" %>
+    <% end %>
+    <% if policy(User).index? %>
+      <%= render "admin/shared/nav_link", label: "Invitados", url: admin_guests_path, active: controller_path == "admin/guests" %>
+    <% end %>
+  </nav>
+
+  <div class="mt-6 flex flex-wrap gap-1 md:flex-col">
+    <%= render "admin/shared/nav_link", label: "Ver el blog", url: blog_posts_path, active: false %>
+    <%= button_to "Cerrar sesión", destroy_user_session_path, method: :delete,
+          class: "flex items-center w-full min-h-11 rounded-full px-5 font-bold text-left text-white cursor-pointer hover:brightness-125 " \
+                 "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" %>
+  </div>
+</aside>

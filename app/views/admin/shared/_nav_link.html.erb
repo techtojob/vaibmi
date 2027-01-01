@@ -1,0 +1,6 @@
+<%# locals: (label:, url:, active:) -%>
+<%= link_to label, url,
+      class: class_names("flex items-center min-h-11 rounded-full px-5 font-bold hover:brightness-125",
+                         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
+                         active ? "bg-wine text-on-wine" : "text-white"),
+      aria: { current: ("page" if active) } %>

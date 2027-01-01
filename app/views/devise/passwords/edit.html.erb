@@ -1,16 +1,17 @@
-<section>
-  <h1>Cambia tu contraseña</h1>
+<%= render layout: "shared/auth", locals: { title: "Cambia tu contraseña" } do %>
   <%= render "shared/errors", record: resource %>
 
-  <%= form_with model: resource, scope: resource_name, url: password_path(resource_name), method: :put do |form| %>
+  <%= form_with model: resource, scope: resource_name, url: password_path(resource_name), method: :put, class: "space-y-5" do |form| %>
     <%= form.hidden_field :reset_password_token %>
-    <%= form.label :password, "Contraseña nueva" %>
-    <%= form.password_field :password, autofocus: true, autocomplete: "new-password", aria: { describedby: "password-hint" } %>
-    <p id="password-hint">Mínimo <%= @minimum_password_length %> caracteres.</p>
-    <%= form.label :password_confirmation, "Repite la contraseña nueva" %>
-    <%= form.password_field :password_confirmation, autocomplete: "new-password" %>
-    <%= form.submit "Cambiar la contraseña" %>
+    <div>
+      <%= render "shared/field", form:, attribute: :password, label: "Contraseña nueva", as: :password_field, on_light: true,
+            autofocus: true, autocomplete: "new-password", aria: { describedby: "password-hint" } %>
+      <p id="password-hint" class="mt-2 text-sm">Mínimo <%= @minimum_password_length %> caracteres.</p>
+    </div>
+    <%= render "shared/field", form:, attribute: :password_confirmation, label: "Repite la contraseña nueva",
+          as: :password_field, on_light: true, autocomplete: "new-password" %>
+    <%= form.submit "Cambiar la contraseña", class: "#{button_classes(variant: :primary)} w-full" %>
   <% end %>
 
-  <%= link_to "Entrar", new_session_path(resource_name) %>
-</section>
+  <%= render "shared/auth_link", label: "Entrar", url: new_session_path(resource_name) %>
+<% end %>
