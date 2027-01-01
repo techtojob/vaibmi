@@ -34,7 +34,7 @@ RSpec.describe "Admin access", type: :system do
 
     log_in(email: user.email, password: "otra-contrasena-123")
 
-    expect(page).to have_content("El correo o la contraseña no son correctos.")
+    expect(page).to have_content("La contraseña o el email son incorrectos.")
     expect_admin_to_require_login
   end
 
@@ -59,7 +59,7 @@ RSpec.describe "Admin access", type: :system do
     user = create(:user)
 
     log_in(email: user.email, password: "otra-contrasena-123")
-    expect(page).to have_content("El correo o la contraseña no son correctos.")
+    expect(page).to have_content("La contraseña o el email son incorrectos.")
     existing_account = page.text
     log_in(email: "nadie@vaibmi.test", password: "otra-contrasena-123")
 

@@ -1,4 +1,7 @@
 es:
+  login:
+    invalid_email: "Introduce una dirección de email válida."
+    empty_password: "Introduce una contraseña."
   activerecord:
     attributes:
       user:

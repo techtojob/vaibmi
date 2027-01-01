@@ -12,7 +12,7 @@ RSpec.describe "Idioma y zona horaria", type: :system do
 
     expect(page).to have_css("h1", text: "Entrar")
     expect(page).to have_field("Recordarme")
-    expect(page).to have_link("¿Has olvidado la contraseña?", href: new_user_password_path)
+    expect(page).to have_link("He olvidado mi contraseña", href: new_user_password_path)
   end
 
   it "avisa en español al pedir el panel sin sesión" do

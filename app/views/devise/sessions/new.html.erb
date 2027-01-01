@@ -1,15 +1,44 @@
-<section>
-  <h1>Entrar</h1>
+<div class="grid min-h-[70vh] place-items-center">
+  <div class="w-full max-w-md">
+    <%= link_to root_path,
+          class: "inline-flex min-h-11 items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" do %>
+      <span class="font-black tracking-tighter text-2xl">vaibmi<span class="text-dot">.</span></span>
+    <% end %>
 
-  <%= form_with model: resource, scope: resource_name, url: session_path(resource_name) do |form| %>
-    <%= form.label :email, "Correo" %>
-    <%= form.email_field :email, autofocus: true, autocomplete: "email" %>
-    <%= form.label :password, "Contraseña" %>
-    <%= form.password_field :password, autocomplete: "current-password" %>
-    <%= form.check_box :remember_me %>
-    <%= form.label :remember_me, "Recordarme" %>
-    <%= form.submit "Entrar" %>
-  <% end %>
+    <h1 id="login-title" class="mt-6 mb-5 font-black tracking-tighter leading-none text-3xl md:text-4xl">
+      Entrar al panel
+    </h1>
 
-  <%= link_to "¿Has olvidado la contraseña?", new_password_path(resource_name) %>
-</section>
+    <section aria-labelledby="login-title" class="rounded-3xl p-6 bg-mist text-black">
+      <%= form_with model: resource, scope: resource_name, url: session_path(resource_name),
+            html: { novalidate: true }, class: "space-y-4" do |form| %>
+        <%= render "shared/field", form:, attribute: :email, label: "Correo", as: :email_field,
+              tone: :light, autofocus: true, autocomplete: "email",
+              error: resource.errors[:email].first %>
+
+        <div>
+          <%= render "shared/field", form:, attribute: :password, label: "Contraseña",
+                as: :password_field, tone: :light, autocomplete: "current-password", reveal: true,
+                error: resource.errors[:password].first %>
+
+          <% if (login_error = resource.errors[:base].first) %>
+            <p id="login-error" role="alert" class="mt-2 text-sm font-semibold text-error"><%= login_error %></p>
+          <% end %>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <%= form.check_box :remember_me,
+                class: "size-4 accent-wine focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black" %>
+          <%= form.label :remember_me, "Recordarme", class: "text-sm" %>
+        </div>
+
+        <%= form.submit "Entrar", class: class_names(button_classes(variant: :primary), "w-full") %>
+
+        <p class="text-sm">
+          <%= link_to "He olvidado mi contraseña", new_password_path(resource_name),
+                class: "font-semibold underline underline-offset-4 rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black" %>
+        </p>
+      <% end %>
+    </section>
+  </div>
+</div>

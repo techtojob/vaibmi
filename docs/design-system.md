@@ -13,6 +13,7 @@ Oscuro, premium y seguro de sí mismo: el vino es lo que habla. Todo con Tailwin
 | `mist` | `#E4E4EC` | Superficie: tarjetas y paneles sobre fondo claro |
 | `white` | `#FFFFFF` | Texto sobre oscuro y fondos claros |
 | `dot` | `#642444` | Punto final de los titulares. Solo decorativo: no se usa en texto |
+| `error` | `#B91C1C` | Texto de error de validación sobre superficies claras (contraste 5,1:1 sobre `mist`) |
 
 El degradado de la referencia (negro, ciruela, vino, niebla) no se usa: el diseño es plano.
 
@@ -55,7 +56,7 @@ La referencia usa un sans geométrico muy compacto en titulares, tamaño grande 
 
 ## Por decidir
 
-- **Colores de estado** (error, aviso, éxito) para los estados del vídeo y las conexiones caducadas: la paleta no los trae. Hasta que se decidan, no se inventan.
+- **Colores de estado** de aviso y éxito para los estados del vídeo y las conexiones caducadas: la paleta no los trae. Hasta que se decidan, no se inventan. El error de validación sobre superficies claras sí tiene color: `error`.
 - **Fuentes concretas.**
 
 ## Referencia

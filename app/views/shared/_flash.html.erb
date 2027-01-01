@@ -1,0 +1,9 @@
+<% flash.each do |type, message| %>
+  <% alert = type.to_s == "alert" %>
+  <div class="mb-6">
+    <p role="<%= alert ? "alert" : "status" %>"
+       class="rounded-3xl px-6 py-4 <%= alert ? "bg-wine text-on-wine" : "bg-plum text-white" %>">
+      <%= message %>
+    </p>
+  </div>
+<% end %>

@@ -10,6 +10,7 @@
   --color-mist: #E4E4EC;
   --color-white: #FFFFFF;
   --color-dot: #642444;
+  --color-error: #B91C1C;
 }
 
 @layer base {
